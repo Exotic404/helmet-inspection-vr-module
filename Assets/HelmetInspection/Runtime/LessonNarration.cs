@@ -45,6 +45,7 @@ namespace HelmetInspection
         {
             m_Guide = CreateSource();
             m_Feedback = CreateSource();
+            TrainingAudio.LabBackgroundMusic.Attach(gameObject, m_Guide, m_Feedback);
         }
 
         AudioSource CreateSource()
