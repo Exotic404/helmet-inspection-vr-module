@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UPRAISE LearningRecord v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "moduleId",
+    "contentVersion",
+    "learnerId",
+    "activityId",
+    "attemptId",
+    "revision",
+    "savedAtUtc",
+    "completionStatus",
+    "successStatus",
+    "sessionState",
+    "progressPercent",
+    "activeSeconds",
+    "checkpointJson"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "moduleId": {
+      "enum": [
+        "VR-A1",
+        "VR-A2",
+        "VR-A3",
+        "VR-B1",
+        "VR-B2",
+        "VR-B3"
+      ]
+    },
+    "contentVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "learnerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "activityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "savedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completionStatus": {
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed"
+      ]
+    },
+    "successStatus": {
+      "enum": [
+        "unknown",
+        "passed",
+        "failed"
+      ]
+    },
+    "sessionState": {
+      "enum": [
+        "active",
+        "suspended",
+        "completed",
+        "abandoned"
+      ]
+    },
+    "progressPercent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "activeSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "checkpointJson": {
+      "type": "string",
+      "minLength": 2,
+      "contentMediaType": "application/json"
+    }
+  },
+  "additionalProperties": false
+}

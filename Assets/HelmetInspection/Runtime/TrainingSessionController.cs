@@ -6,7 +6,7 @@ using UnityEngine.XR;
 
 namespace HelmetInspection
 {
-    public sealed class TrainingSessionController : MonoBehaviour
+    public sealed partial class TrainingSessionController : MonoBehaviour
     {
         const int RequiredFindings = 10;
 
@@ -115,6 +115,7 @@ namespace HelmetInspection
 
         public void ResetTraining()
         {
+            Upraise.Learning.LearningSession.StartNewAttempt(this);
             ++m_SessionGeneration;
             StopAllCoroutines();
             m_Started = false;
@@ -144,6 +145,7 @@ namespace HelmetInspection
             SetHotspotsEnabled(false);
             UpdateProgress();
             if (narration != null) narration.ResetGuide();
+            Upraise.Learning.LearningSession.CheckpointNow(this);
         }
 
         void SetHotspotsEnabled(bool value)

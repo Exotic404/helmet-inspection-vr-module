@@ -32,3 +32,7 @@ Use **Helmet Inspection > Validate Quest Module** before a build. The same valid
 ## Release boundary
 
 The project is configured for Android ARM64, IL2CPP, OpenGLES3, OpenXR, Meta Quest, and Touch Plus controllers. A production store upload still requires the publisher's private Android keystore, final store identity, privacy/support URLs, comfort classification, screenshots, and Meta dashboard submission. Keystore secrets must never be committed.
+
+## Saved learning progress
+
+The lesson autosaves and resumes local progress. Reset starts a separate attempt. Until middleware sign-in is integrated, all users of this app installation share the `local-preview` test profile. No Moodle connection is enabled. See [the integration contract](Docs/LearningProgress/INTEGRATION.md) for per-student identity, progress percentages, checkpoint APIs, offline limitations and validation. Build/install through the existing module menu.
