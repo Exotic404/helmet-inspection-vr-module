@@ -36,6 +36,7 @@ namespace HelmetInspection
         XRNode m_TriggerHand;
         float m_NextScanTime;
         Rigidbody m_Body;
+        TrainingSessionController captureSession;
 
         public Transform HomeMount => homeMount;
         public float HoleBeamRange => holeBeamRange;
@@ -45,6 +46,7 @@ namespace HelmetInspection
         {
             m_Grab = GetComponent<XRGrabInteractable>();
             m_Body = GetComponent<Rigidbody>();
+            captureSession = FindAnyObjectByType<TrainingSessionController>();
             m_Hotspots = FindObjectsByType<DefectHotspot>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             m_EmitterBlock = new MaterialPropertyBlock();
             m_Grab.activated.AddListener(OnActivated);
@@ -66,7 +68,10 @@ namespace HelmetInspection
             if (TryGetControllingHand(out var hand))
                 ProcessTrigger(ReadTrigger(hand), hand);
             else
+            {
+                captureSession?.SampleCapture(beamOrigin,false,0);
                 ResetTriggerState();
+            }
         }
 
         // The off-hand socket has no activation action of its own. Read its hand's
@@ -119,6 +124,12 @@ namespace HelmetInspection
 
         void ProcessTrigger(bool pressed, XRNode hand)
         {
+            if (captureSession != null && captureSession.CapturePracticeActive)
+            {
+                captureSession.SampleCapture(beamOrigin, pressed, Time.unscaledDeltaTime);
+                ResetTriggerState();
+                return;
+            }
             if (!pressed || (m_TriggerHeld && hand != m_TriggerHand))
                 ResetTriggerState();
             if (!pressed)

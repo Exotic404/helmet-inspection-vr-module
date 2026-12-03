@@ -65,6 +65,21 @@ namespace HelmetInspection
         public void PlayInspection() => StartSequence(new[] { 2, 3, 4 });
         public void PlayCompletion() => StartSequence(new[] { 6, 7 });
 
+        public void PlayPractice(string cue, string caption)
+        {
+            if (m_Sequence != null) StopCoroutine(m_Sequence);
+            m_Guide.Stop();
+            m_Sequence = StartCoroutine(Practice(cue, caption));
+        }
+        IEnumerator Practice(string cue, string caption)
+        {
+            while (IsLogging) yield return null;
+            m_GuideCaption = caption; CurrentCue = cue; ShowCaption(caption);
+            m_Guide.clip = Resources.Load<AudioClip>("Module1Voice/" + cue);
+            if (m_Guide.clip != null) m_Guide.Play();
+            m_Sequence = null;
+        }
+
         public void ResetGuide()
         {
             StopAllCoroutines();

@@ -36,3 +36,8 @@ The project is configured for Android ARM64, IL2CPP, OpenGLES3, OpenXR, Meta Que
 ## Saved learning progress
 
 The lesson autosaves and resumes local progress. Reset starts a separate attempt. Until middleware sign-in is integrated, all users of this app installation share the `local-preview` test profile. No Moodle connection is enabled. See [the integration contract](Docs/LearningProgress/INTEGRATION.md) for per-student identity, progress percentages, checkpoint APIs, offline limitations and validation. Build/install through the existing module menu.
+
+
+## Focused learning practice
+
+After ten findings, the same scanner starts a short capture practice: twelve connected sample areas at 25-35 cm, deliberate tracking loss, recovery on recorded surface, and return to the first area. Distance and return distance appear on the existing progress panel. This is a focused capture-skills exercise, not full-surface reconstruction or measured loop-closure drift. Samples follow helmet-local coordinates and survive resume. No scene, movement or grab physics changes.

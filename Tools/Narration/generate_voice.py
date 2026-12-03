@@ -24,12 +24,18 @@ LINES = {
     "complete": "Inspection complete. A2 was put on hold.",
     "restart": "Press the red restart button to try again.",
     "reset": "Session reset.",
+    "capture_1": "Inspection recorded. Now practise capture on the helmet. Hold the trigger with the scanner tip 25 to 35 centimetres from the surface. Sweep slowly across neighbouring areas. The distance and recorded area count are on the progress screen.",
+    "capture_2": "Surface recorded. Keep the trigger held and aim away from the helmet for one second to deliberately lose tracking.",
+    "capture_3": "Tracking lost. Aim back at an area you already captured. Hold steady at the correct distance to recover tracking.",
+    "capture_4": "Tracking recovered. Return to the area where you started the sweep and hold steady to close the loop.",
+    "capture_5": "Capture practice complete. You maintained distance, recovered tracking and returned to your starting area. The inspected scan remains on hold. Press reset for another attempt.",
 }
 
 
 async def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name, text in LINES.items():
+        if "--capture-only" in sys.argv and not name.startswith("capture_"): continue
         destination = OUTPUT / f"{name}.mp3"
         temporary = destination.with_suffix(".generating.mp3")
         try:

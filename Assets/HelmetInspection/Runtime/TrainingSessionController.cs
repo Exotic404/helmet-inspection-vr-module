@@ -83,7 +83,7 @@ namespace HelmetInspection
 
         public bool RegisterDefect(int index, DefectHotspot hotspot)
         {
-            if (!m_Started || m_Complete || defectSet == null || index < 0 || index >= defectSet.Defects.Count)
+            if (!m_Started || m_Complete || capture.stage > 0 || defectSet == null || index < 0 || index >= defectSet.Defects.Count)
                 return false;
 
             if (!m_Found.Add(index))
@@ -106,9 +106,8 @@ namespace HelmetInspection
             {
                 // Finish immediately, before the short confirmation delay. Otherwise
                 // a second trigger or another hand could accept an eleventh finding.
-                m_Complete = true;
                 SetHotspotsEnabled(false);
-                StartCoroutine(CompleteAfterFeedback(m_SessionGeneration));
+                BeginCapturePractice();
             }
             return true;
         }
@@ -120,6 +119,7 @@ namespace HelmetInspection
             StopAllCoroutines();
             m_Started = false;
             m_Complete = false;
+            capture = new CapturePractice();
 
             // RESTART is a complete physical reset. Cancel active grabs and restore
             // every movable training prop before clearing the inspection state.

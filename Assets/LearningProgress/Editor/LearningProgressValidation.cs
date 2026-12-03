@@ -72,6 +72,7 @@ namespace Upraise.Learning.Editor
                 Require(LearningStore.Load(lesson.ModuleId,LearningSession.LearnerId,LearningSession.ActivityId)?.checkpointJson==json,"corrupt primary falls back to backup");
                 LearningSession.ExportCurrent();
                 if(lesson.ModuleId=="VR-A2")Require((bool)Get(Get(lesson,"Model"),"CanUndo"),"repair Undo survives resume");
+                if(lesson.ModuleId=="VR-A1")HelmetInspection.Editor.CapturePracticeValidation.Check((HelmetInspection.TrainingSessionController)lesson);
                 Debug.Log("[Learning checkpoint] PASS "+lesson.ModuleId+": actual partial state round-trip, percentage, attempt reset, durable export, learner/course isolation and backup recovery. No APK built.");
             }
             catch(Exception e){Debug.LogException(e);exit=1;}
