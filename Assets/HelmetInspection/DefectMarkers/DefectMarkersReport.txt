@@ -1,0 +1,18 @@
+DEFECT SURFACE MARKERS
+Run: 2026-12-07 00:04
+Shell: 'Shell Scan Mesh' 8262 verts, 15175 triangles.
+PASS  A2-D01 (hole): ring 19.0 mm radius, 204 surface triangles, tag 'D01'.
+PASS  A2-D02 (hole): ring 19.7 mm radius, 151 surface triangles, tag 'D02'.
+PASS  A2-D03 (hole): ring 14.9 mm radius, 129 surface triangles, tag 'D03'.
+PASS  A2-D04 (hole): ring 18.3 mm radius, 115 surface triangles, tag 'D04'.
+PASS  A2-D05 (hole): ring 21.0 mm radius, 173 surface triangles, tag 'D05'.
+PASS  A2-D06 (hole): ring 17.0 mm radius, 107 surface triangles, tag 'D06'.
+PASS  A2-D07 (surface): ring 11.4 mm radius, 361 surface triangles, tag 'D07'.
+PASS  A2-D08 (surface): ring 10.3 mm radius, 291 surface triangles, tag 'D08'.
+PASS  A2-D09 (surface): ring 10.3 mm radius, 341 surface triangles, tag 'D09'.
+PASS  A2-D10 (surface): ring 8.8 mm radius, 63 surface triangles, tag 'D10'.
+PASS  A2-D11 (hole): ring 19.0 mm radius, 179 surface triangles, tag 'D11'.
+PASS  A2-D12 (hole): ring 19.0 mm radius, 228 surface triangles, tag 'D12'.
+Installed 12 surface markers. Halo renderers start hidden; scan logic unchanged.
+Previews: 6 images in Assets/HelmetInspection/DefectMarkers/Previews (all markers shown as found).
+RESULT: PASS

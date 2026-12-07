@@ -1,0 +1,36 @@
+PASS  Missing scripts: 0
+PASS  Active workshop art is grouped under the existing environment
+PASS  Retired Metrology Studio presentation is not visible
+PASS  New room art contains no gameplay colliders or behavior scripts
+PASS  Existing scanner interaction component is present
+PASS  New Blender scanner is parented beneath the existing scanner
+PASS  New scanner art contains no replacement colliders or gameplay scripts
+PASS  Environment mesh triangles: 17,970 / 25,000
+PASS  Scanner mesh triangles: 4,386 / 6,000
+PASS  Both visual hierarchies use imported Blender meshes
+PASS  Active enabled renderers: 98 / 150
+PASS  Lights: 5 active, 6 total / 6
+PASS  Gameplay collider count: 43 / 43
+PASS  Active renderers have materials and shaders
+PASS  Live scanner proximity feedback targets the active OpticalTeal lens
+PASS  Authored beam origin remains assigned
+PASS  Scanner optical alignment: 0.000 mm position, 0.000 degrees forward
+PASS  Scanner retains its existing solid root BoxCollider
+PASS  Native Blender scanner meshes exist for collider-fit verification
+PASS  Existing scanner collider encloses imported grip/body/lens bounds: 0.000 mm overflow / 0.5 mm tolerance
+PASS  SchematicDisplay persists _EMISSION without EmissiveIsBlack stripping
+PASS  SensorDisplay persists _EMISSION without EmissiveIsBlack stripping
+PASS  StatusIndicator persists _EMISSION without EmissiveIsBlack stripping
+PASS  InspectorScanner_Scanner_OpticalTeal persists _EMISSION without EmissiveIsBlack stripping
+PASS  MetrologyLab_Lab_WarmDiffuser persists _EMISSION without EmissiveIsBlack stripping
+PASS  StartEmerald persists _EMISSION without EmissiveIsBlack stripping
+PASS  ResetBlue persists _EMISSION without EmissiveIsBlack stripping
+PASS  Shared helmet shader uses MetallicRedLacquer.png in its active triplanar texture input
+PASS  Both original helmet meshes share the new red material
+PASS  Red lacquer PNG decodes correctly
+PASS  Saved lacquer color is red: mean RGB (0.640, 0.038, 0.024)
+PASS  Workshop lighting is baked: 1 lightmap(s)
+PASS  All 27 workshop meshes carry baked lightmaps
+PASS  2 box-projected reflection probe(s) are baked
+PASS  Baked light probes for moving items: 486
+PASS  Ambient reflections use the baked workshop probe

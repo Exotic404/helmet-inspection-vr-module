@@ -1,0 +1,216 @@
+{
+ "meshes": [
+  {
+   "name": "WS_BlockWall",
+   "material": "BlockWall",
+   "castShadows": true,
+   "vertexCount": 16,
+   "triangleCount": 8
+  },
+  {
+   "name": "WS_Brushed_Overhead",
+   "material": "Brushed",
+   "castShadows": false,
+   "vertexCount": 812,
+   "triangleCount": 472
+  },
+  {
+   "name": "WS_Brushed",
+   "material": "Brushed",
+   "castShadows": true,
+   "vertexCount": 5040,
+   "triangleCount": 2568
+  },
+  {
+   "name": "WS_Cardboard",
+   "material": "Cardboard",
+   "castShadows": true,
+   "vertexCount": 672,
+   "triangleCount": 308
+  },
+  {
+   "name": "WS_Concrete",
+   "material": "Concrete",
+   "castShadows": true,
+   "vertexCount": 25,
+   "triangleCount": 32
+  },
+  {
+   "name": "WS_Corrugated_Overhead",
+   "material": "Corrugated",
+   "castShadows": false,
+   "vertexCount": 292,
+   "triangleCount": 134
+  },
+  {
+   "name": "WS_Corrugated",
+   "material": "Corrugated",
+   "castShadows": true,
+   "vertexCount": 2976,
+   "triangleCount": 1364
+  },
+  {
+   "name": "WS_Emissive_Overhead",
+   "material": "Emissive",
+   "castShadows": false,
+   "vertexCount": 368,
+   "triangleCount": 240
+  },
+  {
+   "name": "WS_GlossBlack_Overhead",
+   "material": "GlossBlack",
+   "castShadows": false,
+   "vertexCount": 408,
+   "triangleCount": 444
+  },
+  {
+   "name": "WS_GlossBlack",
+   "material": "GlossBlack",
+   "castShadows": true,
+   "vertexCount": 1488,
+   "triangleCount": 1460
+  },
+  {
+   "name": "WS_Hazard",
+   "material": "Hazard",
+   "castShadows": true,
+   "vertexCount": 408,
+   "triangleCount": 188
+  },
+  {
+   "name": "WS_PaintGraphite_Overhead",
+   "material": "PaintGraphite",
+   "castShadows": false,
+   "vertexCount": 944,
+   "triangleCount": 568
+  },
+  {
+   "name": "WS_PaintGraphite",
+   "material": "PaintGraphite",
+   "castShadows": true,
+   "vertexCount": 5832,
+   "triangleCount": 2980
+  },
+  {
+   "name": "WS_PaintLight_Overhead",
+   "material": "PaintLight",
+   "castShadows": false,
+   "vertexCount": 192,
+   "triangleCount": 216
+  },
+  {
+   "name": "WS_PaintLight",
+   "material": "PaintLight",
+   "castShadows": true,
+   "vertexCount": 1056,
+   "triangleCount": 820
+  },
+  {
+   "name": "WS_PaintOrange",
+   "material": "PaintOrange",
+   "castShadows": true,
+   "vertexCount": 1905,
+   "triangleCount": 1284
+  },
+  {
+   "name": "WS_PaintRed",
+   "material": "PaintRed",
+   "castShadows": true,
+   "vertexCount": 737,
+   "triangleCount": 712
+  },
+  {
+   "name": "WS_PaintYellow",
+   "material": "PaintYellow",
+   "castShadows": true,
+   "vertexCount": 1168,
+   "triangleCount": 1072
+  },
+  {
+   "name": "WS_Pegboard",
+   "material": "Pegboard",
+   "castShadows": true,
+   "vertexCount": 4,
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_Rubber_Overhead",
+   "material": "Rubber",
+   "castShadows": false,
+   "vertexCount": 120,
+   "triangleCount": 84
+  },
+  {
+   "name": "WS_Rubber",
+   "material": "Rubber",
+   "castShadows": true,
+   "vertexCount": 1480,
+   "triangleCount": 1120
+  },
+  {
+   "name": "WS_ShellBlue",
+   "material": "ShellBlue",
+   "castShadows": true,
+   "vertexCount": 402,
+   "triangleCount": 548
+  },
+  {
+   "name": "WS_ShellWhite",
+   "material": "ShellWhite",
+   "castShadows": true,
+   "vertexCount": 724,
+   "triangleCount": 1040
+  },
+  {
+   "name": "WS_Signs_Overhead",
+   "material": "Signs",
+   "castShadows": false,
+   "vertexCount": 4,
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_Signs",
+   "material": "Signs",
+   "castShadows": true,
+   "vertexCount": 64,
+   "triangleCount": 32
+  },
+  {
+   "name": "WS_SignsLit",
+   "material": "SignsLit",
+   "castShadows": true,
+   "vertexCount": 8,
+   "triangleCount": 4
+  },
+  {
+   "name": "WS_Wood",
+   "material": "Wood",
+   "castShadows": true,
+   "vertexCount": 288,
+   "triangleCount": 196
+  }
+ ],
+ "materials": [
+  "BlockWall",
+  "Brushed",
+  "Cardboard",
+  "Concrete",
+  "Corrugated",
+  "Emissive",
+  "GlossBlack",
+  "Hazard",
+  "PaintGraphite",
+  "PaintLight",
+  "PaintOrange",
+  "PaintRed",
+  "PaintYellow",
+  "Pegboard",
+  "Rubber",
+  "ShellBlue",
+  "ShellWhite",
+  "Signs",
+  "SignsLit",
+  "Wood"
+ ],
+ "totalTriangles": 17898
+}

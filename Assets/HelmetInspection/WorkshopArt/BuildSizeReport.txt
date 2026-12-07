@@ -1,0 +1,76 @@
+Total: 835.6 MB, options ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, Development, platform Android
+FILE      64.2 MB  APK                      D:/GitHub/helmet-inspection-vr-module/Builds/HelmetInspectionModule1.apk
+FILE      60.5 MB  so                       D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/jniLibs/arm64-v8a/libil2cpp.so
+FILE      37.0 MB  so                       D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/jniLibs/arm64-v8a/libunity.so
+FILE      27.5 MB  c                        D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppGenericMethodPointerTable.c
+FILE      19.4 MB  so                       D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/jniLibs/arm64-v8a/libUnityOpenXR.so
+FILE      13.0 MB  cpp                      D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppInvokerTable.cpp
+FILE      11.4 MB  c                        D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppTypeDefinitions.c
+FILE       7.2 MB  c                        D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppGenericAdjustorThunkTable.c
+FILE       6.5 MB  dat                      D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/Managed/Metadata/global-metadata.dat
+FILE       4.8 MB  c                        D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppGenericInstDefinitions.c
+FILE       4.4 MB  cpp                      D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__136.cpp
+FILE       4.3 MB  c                        D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppMetadataUsage.c
+FILE       3.7 MB  aar                      D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/libs/openxr_loader.aar
+FILE       3.7 MB  cpp                      D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/GenericMethods__4.cpp
+FILE       3.6 MB  unity default resources  D:/GitHub/helmet-inspection-vr-module/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/Resources/unity default resources
+ASSET      8.26 MB  Shader           Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader
+ASSET      4.04 MB  Texture2D        Assets/Samples/XR Interaction Toolkit/3.6.0/Starter Assets/DemoAssets/Sprites/LegibilityMask.png
+ASSET      3.42 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Signs_Albedo.png
+ASSET      2.67 MB  Texture2D        Built-in Texture2D: Splash Screen Unity Logo
+ASSET      2.67 MB  Texture2D        Assets/Samples/XR Interaction Toolkit/3.6.0/Starter Assets/Textures/DefaultMaterial_AO.png
+ASSET      1.03 MB  Material         Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+ASSET      1.00 MB  Texture2D        Assets/HelmetInspection/ArtRefresh/Generated/Textures/OpticsStatus.png
+ASSET      1.00 MB  Texture2D        Assets/HelmetInspection/ArtRefresh/Generated/Textures/ShellProfile.png
+ASSET      0.86 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_BlockWall_Normal.png
+ASSET      0.86 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Concrete_Normal.png
+ASSET      0.86 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Pegboard_Normal.png
+ASSET      0.86 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Wood_Normal.png
+ASSET      0.75 MB  Shader           Assets/HelmetInspection/Shaders/TriplanarHelmet.shadergraph
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_BlockWall_Albedo.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Pegboard_Albedo.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Concrete_Albedo.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Pegboard_Mask.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Concrete_Mask.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Signs_Emission.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_BlockWall_Mask.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Wood_Albedo.png
+ASSET      0.60 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Wood_Mask.png
+ASSET      0.46 MB  Shader           Packages/com.unity.render-pipelines.universal/Shaders/SimpleLit.shader
+ASSET      0.39 MB  AudioClip        Assets/TrainingAudio/Resources/TrainingAudio/Lab_Ambience.wav
+ASSET      0.34 MB  Material         Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+ASSET      0.32 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialRestartButton_Static_Control_GraphiteGasket.asset
+ASSET      0.32 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialStartButton_Static_Control_GraphiteGasket.asset
+ASSET      0.28 MB  LightProbes      Assets/HelmetInspection/Scenes/HelmetDefectInspection/LightingData.asset
+ASSET      0.28 MB  Mesh             Assets/HelmetInspection/Models/Generated/A2_defective_scan.asset
+ASSET      0.26 MB  Mesh             Assets/HelmetInspection/Models/Generated/A1_helmet.asset
+ASSET      0.25 MB  Cubemap          Assets/HelmetInspection/Scenes/HelmetDefectInspection/ReflectionProbe-1.png
+ASSET      0.25 MB  Cubemap          Assets/HelmetInspection/Scenes/HelmetDefectInspection/ReflectionProbe-0.png
+ASSET      0.22 MB  Mesh             Assets/HelmetInspection/ArtRefresh/Generated/Meshes/InspectorScanner_scanner_Scanner_GraphiteGrip.asset
+ASSET      0.22 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Corrugated_Normal.png
+ASSET      0.22 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Rubber_Normal.png
+ASSET      0.22 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Brushed_Normal.png
+ASSET      0.22 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Paint_Normal.png
+ASSET      0.22 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Hazard_Normal.png
+ASSET      0.19 MB  Mesh             Assets/Samples/XR Interaction Toolkit/3.6.0/Starter Assets/Models/UniversalController.fbx
+ASSET      0.19 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialRestartButton_Static_Control_SatinHardware.asset
+ASSET      0.19 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialStartButton_Static_Control_SatinHardware.asset
+ASSET      0.17 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialRestartButton_Static_Control_IvoryEtching.asset
+ASSET      0.17 MB  Texture2D        Assets/HelmetInspection/Scenes/HelmetDefectInspection/Lightmap-0_comp_light.exr
+ASSET      0.17 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialRestartButton_ButtonCap.asset
+ASSET      0.17 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialStartButton_ButtonCap.asset
+ASSET      0.16 MB  Shader           Packages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrass.shader
+ASSET      0.16 MB  Mesh             Assets/HelmetInspection/SessionControls/Generated/Meshes/IndustrialStartButton_Static_Control_IvoryEtching.asset
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Corrugated_Albedo.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Rubber_Albedo.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Brushed_Albedo.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Paint_Albedo.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Corrugated_Mask.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Hazard_Albedo.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Brushed_Mask.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Hazard_Mask.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Paint_Mask.png
+ASSET      0.15 MB  Texture2D        Assets/HelmetInspection/WorkshopArt/Textures/T_WS_Rubber_Mask.png
+ASSET      0.13 MB  Mesh             Assets/HelmetInspection/ArtRefresh/Generated/Meshes/InspectorScanner_scanner_Scanner_CopperAccent.asset
+ASSET      0.08 MB  Mesh             Assets/HelmetInspection/ArtRefresh/Generated/Meshes/InspectorScanner_scanner_Scanner_OpticalTeal.asset
+ASSET      0.07 MB  Mesh             Assets/HelmetInspection/ArtRefresh/Generated/Meshes/InspectorScanner_scanner_Scanner_DisplayGraphics.asset

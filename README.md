@@ -11,7 +11,17 @@ A room-scale Meta Quest 3 training application for visually comparing a referenc
 - Squeeze grip to pick up either helmet. The left wrist carries the inspection scanner; if you grab it with the other hand, the trigger follows that hand. Aim at A2 and squeeze the scanner hand's trigger. You can hold the trigger while settling your aim; release before confirming the next defect. Use the right stick for 30-degree snap turns. Press the right controller secondary button to recenter.
 - Aim at the green **START** button beneath the two instrument displays and squeeze the controller grip. Follow the spoken prompts and log any **10 of the 12 defects**. Both instruction screens follow the narration. The red **RESTART** button clears the session and returns both helmets and the scanner to their homes, including held items. The Blender-built controls depress, click, play distinct confirmation tones, and provide controller feedback. See [ArtSource/SESSION_CONTROLS.md](ArtSource/SESSION_CONTROLS.md) for their editable source and verification commands.
 
-## Current artwork: Metrology Studio
+## Current artwork: Workshop (December 2026)
+
+The room is now a modelled, textured helmet-inspection workshop with fully baked lighting, built around the unchanged gameplay layout (same bench collider, helmets, defects, scanner, START/RESET, instruction screens and narration). The two instrument displays and the station/control labels were kept from the Metrology Studio. Materials are deliberately satin rather than glossy to avoid specular shimmer in the headset, and the helmets use the same red lacquer texture with a satin clear-coat instead of mirror chrome. See [ArtSource/Workshop/README.md](ArtSource/Workshop/README.md).
+
+Use **Helmet Inspection > Workshop Art Pass > Install, Bake and Preview** to rebuild it, and **Helmet Inspection > Metrology Studio > Verify Metrology Studio and Gameplay** for the full regression suite (its art checks now cover the workshop).
+
+### Confirmed-defect markers
+
+A confirmed defect is outlined by a ring painted on a patch cut from the A2 shell itself (`HelmetInspection/DefectSurfaceMarker` shader), so it follows the curvature, never clips into or floats above the helmet, and traces the rim of a hole. It draws in clockwise with one soft ripple, then stays still. A numbered tag (for example **D07**, matching the defect ID on the findings screen) rises on a short leader line for a few seconds after confirmation and reappears when you look at that defect; tags on the far side of the helmet stay hidden. The existing hidden-until-found rim renderer, its green colour and all scan logic are unchanged. Rebuild with **Helmet Inspection > Defect Markers > Install Surface Markers and Preview** (previews in `Assets/HelmetInspection/DefectMarkers/Previews`).
+
+## Previous artwork: Metrology Studio
 
 Module 1 now includes offline Jenny Neural narration at normal speed and pitch. The existing instruction screens show the current spoken sentence. Each accepted scan says only **Defect logged.**; duplicate scans are silent. A scan briefly pauses the instructions, and completion waits for the final confirmation. RESTART cancels pending speech and resets the lesson.
 

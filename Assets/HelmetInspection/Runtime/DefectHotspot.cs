@@ -160,35 +160,55 @@ namespace HelmetInspection
             haloRenderer.SetPropertyBlock(m_Block);
         }
 
+        static Material s_ParticleMaterial;
+
         void EmitConfirmationBurst()
         {
+            // Small, short burst that lifts off the surface along the exterior normal.
+            // Skipped in edit-mode verification (Destroy is runtime-only); one shared material.
+            if (!Application.isPlaying)
+                return;
             var effect = new GameObject("Confirmed Defect Burst");
-            effect.transform.SetPositionAndRotation(transform.position, Quaternion.LookRotation(transform.up));
+            effect.transform.SetPositionAndRotation(MarkerCenter, Quaternion.LookRotation(ScannerNormal));
             var particles = effect.AddComponent<ParticleSystem>();
+            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = particles.main;
             main.loop = false;
-            main.duration = 0.35f;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(0.25f, 0.5f);
-            main.startSpeed = new ParticleSystem.MinMaxCurve(0.12f, 0.32f);
-            main.startSize = new ParticleSystem.MinMaxCurve(0.004f, 0.012f);
+            main.duration = 0.3f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.3f, 0.55f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.05f, 0.14f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.003f, 0.007f);
             main.startColor = foundColor;
-            main.maxParticles = 24;
+            main.maxParticles = 20;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
             var emission = particles.emission;
             emission.rateOverTime = 0f;
-            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 18) });
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 14) });
             var shape = particles.shape;
-            shape.shapeType = ParticleSystemShapeType.Sphere;
-            shape.radius = 0.015f;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 28f;
+            shape.radius = Mathf.Max(MarkerRadius * 0.6f, 0.005f);
+            var fade = particles.colorOverLifetime;
+            fade.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(
+                new[] { new GradientColorKey(foundColor, 0f), new GradientColorKey(foundColor, 1f) },
+                new[] { new GradientAlphaKey(foundColor.a, 0f), new GradientAlphaKey(0f, 1f) });
+            fade.color = gradient;
             var renderer = particles.GetComponent<ParticleSystemRenderer>();
             renderer.renderMode = ParticleSystemRenderMode.Billboard;
-            var particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
-            if (particleShader != null)
+            if (s_ParticleMaterial == null)
             {
-                var particleMaterial = new Material(particleShader) { name = "Runtime Confirmation Particle" };
-                if (particleMaterial.HasProperty("_BaseColor"))
-                    particleMaterial.SetColor("_BaseColor", foundColor);
-                renderer.material = particleMaterial;
+                var particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+                if (particleShader != null)
+                {
+                    s_ParticleMaterial = new Material(particleShader) { name = "Runtime Confirmation Particle" };
+                    if (s_ParticleMaterial.HasProperty("_BaseColor"))
+                        s_ParticleMaterial.SetColor("_BaseColor", Color.white);
+                }
             }
+            if (s_ParticleMaterial != null)
+                renderer.sharedMaterial = s_ParticleMaterial;
             particles.Play();
             Destroy(effect, 1.2f);
         }

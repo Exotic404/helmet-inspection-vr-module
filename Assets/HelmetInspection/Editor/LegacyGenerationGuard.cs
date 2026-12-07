@@ -16,11 +16,12 @@ namespace HelmetInspection.Editor
         {
             scope = null;
             if (s_ScopeDepth == 0 && File.Exists(ScenePath) &&
-                File.ReadAllText(ScenePath).IndexOf(StudioMarker, StringComparison.Ordinal) >= 0)
+                (File.ReadAllText(ScenePath).IndexOf(StudioMarker, StringComparison.Ordinal) >= 0 ||
+                 File.ReadAllText(ScenePath).IndexOf(WorkshopArtPass.ArtRootName, StringComparison.Ordinal) >= 0))
             {
                 var message = operation + " is a legacy generator. It can replace authored scene work, " +
                               "materials, lighting, and defect data with an older generated layout. " +
-                              "The saved scene currently contains the Metrology Studio.\n\n" +
+                              "The saved scene currently contains authored studio/workshop art.\n\n" +
                               "For normal editing, use Helmet Inspection > Metrology Studio. " +
                               "Make a backup before deliberately running this legacy generator.";
                 if (Application.isBatchMode)

@@ -44,7 +44,7 @@ namespace HelmetInspection.Editor
                 Check(Hash(DefectPath) == DefectHash, "Measured defect data retains its original SHA-256: " + DefectHash, report);
                 report.Add("NOTE  Physical Quest comfort, headset frame rate, and real controller handling still require a headset test.");
                 result = "PASS";
-                Debug.Log("[ArtRefreshValidation] PASS: Blender studio/scanner, saved reflections, metallic red helmets, " +
+                Debug.Log("[ArtRefreshValidation] PASS: Blender workshop/scanner, baked lighting and probes, red helmets, " +
                           "and all existing gameplay regression suites. See " + ReportPath);
             }
             catch (Exception error)
@@ -58,7 +58,7 @@ namespace HelmetInspection.Editor
                 // memory. Reloading discards those poses even after a failed check.
                 EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
                 Directory.CreateDirectory("Builds");
-                var text = new StringBuilder("METROLOGY STUDIO / ART AND GAMEPLAY VALIDATION\n");
+                var text = new StringBuilder("WORKSHOP ART / ART AND GAMEPLAY VALIDATION\n");
                 text.AppendLine("Generated: " + DateTimeOffset.Now.ToString("O"));
                 text.AppendLine("Unity: " + Application.unityVersion);
                 text.AppendLine("Result: " + result);
@@ -82,10 +82,12 @@ namespace HelmetInspection.Editor
                 .Select(item => item.gameObject).ToArray();
             var missingScripts = objects.Sum(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount);
             Check(missingScripts == 0, $"Missing scripts: {missingScripts}", report);
-            var art = objects.SingleOrDefault(item => item.name == ArtRefreshInstaller.ArtName);
+            var art = objects.SingleOrDefault(item => item.name == WorkshopArtPass.ArtRootName);
             Check(art != null && art.activeInHierarchy && art.transform.parent != null &&
                   art.transform.parent.name == "ENVIRONMENT - QA Metrology Lab",
-                "Active Metrology Studio art is grouped under the existing environment", report);
+                "Active workshop art is grouped under the existing environment", report);
+            Check(objects.All(item => item.name != ArtRefreshInstaller.ArtName || !item.activeInHierarchy),
+                "Retired Metrology Studio presentation is not visible", report);
             Check(art.GetComponentsInChildren<Collider>(true).Length == 0 &&
                   art.GetComponentsInChildren<MonoBehaviour>(true).All(item => item is TMP_Text),
                 "New room art contains no gameplay colliders or behavior scripts", report);
@@ -104,8 +106,8 @@ namespace HelmetInspection.Editor
                 $"Environment mesh triangles: {environmentTriangles:N0} / 25,000", report);
             Check(scannerTriangles > 0 && scannerTriangles <= 6000,
                 $"Scanner mesh triangles: {scannerTriangles:N0} / 6,000", report);
-            Check(art.GetComponentsInChildren<MeshFilter>(true).Any(item => item.sharedMesh != null &&
-                      AssetDatabase.GetAssetPath(item.sharedMesh).StartsWith(ArtRoot + "/Generated/Meshes/MetrologyLab_")) &&
+            Check(art.GetComponentsInChildren<MeshFilter>(true).Count(item => item.sharedMesh != null &&
+                      AssetDatabase.GetAssetPath(item.sharedMesh).StartsWith("Assets/HelmetInspection/WorkshopArt/Meshes/WS_")) >= 20 &&
                   scannerVisual.GetComponentsInChildren<MeshFilter>(true).Any(item => item.sharedMesh != null &&
                       AssetDatabase.GetAssetPath(item.sharedMesh).StartsWith(ArtRoot + "/Generated/Meshes/InspectorScanner_")),
                 "Both visual hierarchies use imported Blender meshes", report);
@@ -118,7 +120,9 @@ namespace HelmetInspection.Editor
             Check(activeRenderers <= 150, $"Active enabled renderers: {activeRenderers} / 150", report);
             Check(lights.Length <= 6 && activeLights <= 6,
                 $"Lights: {activeLights} active, {lights.Length} total / 6", report);
-            Check(colliders.Length == 41, $"Gameplay collider count: {colliders.Length} / 41", report);
+            // 43 = the scene's 38 serialized colliders plus those inside the helmet / interactor prefabs, as on
+            // main at 6d741f7 before the workshop art pass (the earlier 41 predates the capture-practice update).
+            Check(colliders.Length == 43, $"Gameplay collider count: {colliders.Length} / 43", report);
             Check(renderers.Where(item => item.enabled && item.gameObject.activeInHierarchy)
                     .All(item => item.sharedMaterials.All(material => material != null && material.shader != null)),
                 "Active renderers have materials and shaders", report);
@@ -139,7 +143,7 @@ namespace HelmetInspection.Editor
             VerifyScannerCollider(scanner, scannerVisual, report);
             VerifyEmission(report);
             VerifyHelmetMaterial(report);
-            VerifyReflection(art.transform, report);
+            VerifyWorkshopLighting(art.transform, report);
         }
 
         static void VerifyScannerCollider(InspectionScanner scanner, Transform visual, List<string> report)
@@ -215,6 +219,28 @@ namespace HelmetInspection.Editor
             }
         }
 
+        static void VerifyWorkshopLighting(Transform art, List<string> report)
+        {
+            Check(LightmapSettings.lightmaps.Length > 0 && LightmapSettings.lightmaps.All(item => item.lightmapColor != null),
+                $"Workshop lighting is baked: {LightmapSettings.lightmaps.Length} lightmap(s)", report);
+            var bakedStatic = art.GetComponentsInChildren<MeshRenderer>(true)
+                .Where(item => item.enabled && item.GetComponent<MeshFilter>()?.sharedMesh != null &&
+                               AssetDatabase.GetAssetPath(item.GetComponent<MeshFilter>().sharedMesh).Contains("/WorkshopArt/Meshes/"))
+                .ToArray();
+            Check(bakedStatic.Length >= 20 && bakedStatic.All(item => item.lightmapIndex >= 0),
+                $"All {bakedStatic.Length} workshop meshes carry baked lightmaps", report);
+            var probes = art.GetComponentsInChildren<ReflectionProbe>(true);
+            Check(probes.Length >= 1 && probes.All(item => item.mode == ReflectionProbeMode.Baked && item.boxProjection &&
+                                                            item.bakedTexture != null),
+                $"{probes.Length} box-projected reflection probe(s) are baked", report);
+            var lightProbes = LightmapSettings.lightProbes;
+            Check(lightProbes != null && lightProbes.count >= 100,
+                $"Baked light probes for moving items: {(lightProbes == null ? 0 : lightProbes.count)}", report);
+            Check(RenderSettings.customReflectionTexture != null,
+                "Ambient reflections use the baked workshop probe", report);
+        }
+
+        // Retained for the Metrology Studio presentation (Install Blender Art Refresh); no longer called.
         static void VerifyReflection(Transform art, List<string> report)
         {
             const string path = ArtRoot + "/Generated/Textures/StudioReflection.asset";

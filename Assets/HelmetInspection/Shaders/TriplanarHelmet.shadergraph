@@ -465,8 +465,8 @@
     "m_Hidden": false,
     "m_ShaderOutputName": "Metallic",
     "m_StageCapability": 2,
-    "m_Value": 0.800000011920929,
-    "m_DefaultValue": 0.800000011920929,
+    "m_Value": 0.10000000149011612,
+    "m_DefaultValue": 0.10000000149011612,
     "m_Labels": []
 }
 
@@ -1216,8 +1216,8 @@
     "m_Hidden": false,
     "m_ShaderOutputName": "Smoothness",
     "m_StageCapability": 2,
-    "m_Value": 0.7599999904632568,
-    "m_DefaultValue": 0.7599999904632568,
+    "m_Value": 0.6200000047683716,
+    "m_DefaultValue": 0.6200000047683716,
     "m_Labels": []
 }
 

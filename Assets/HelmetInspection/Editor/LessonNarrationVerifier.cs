@@ -88,8 +88,8 @@ namespace HelmetInspection.Editor
             var sessionData = new SerializedObject(session);
             var intro = (GameObject)sessionData.FindProperty("startPanel").objectReferenceValue;
             var completion = (GameObject)sessionData.FindProperty("completionPanel").objectReferenceValue;
-            var art = GameObject.Find(ArtRefreshInstaller.ArtName);
-            Require(art != null && art.activeInHierarchy, "Original Metrology Studio artwork remains active.");
+            var art = GameObject.Find(WorkshopArtPass.ArtRootName) ?? GameObject.Find(ArtRefreshInstaller.ArtName);
+            Require(art != null && art.activeInHierarchy, "Room artwork (workshop or Metrology Studio) remains active.");
             Require(hotspots.Length == 12 && session.AvailableDefectCount == 12 && session.TargetCount == 10 &&
                     hotspots.Select(item => item.DefectIndex).SequenceEqual(Enumerable.Range(0, 12)),
                 "Original twelve independent defects and ten-finding target are retained.");
