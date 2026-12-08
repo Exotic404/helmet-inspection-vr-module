@@ -132,8 +132,9 @@ namespace HelmetInspection.Editor
             var origin = scannerData.FindProperty("beamOrigin").objectReferenceValue as Transform;
             Check(emitter != null && emitter.enabled && emitter.gameObject.activeInHierarchy &&
                   emitter.transform.IsChildOf(scannerVisual) && emitter.sharedMaterial != null &&
-                  emitter.sharedMaterial.name.IndexOf("OpticalTeal", StringComparison.OrdinalIgnoreCase) >= 0,
-                "Live scanner proximity feedback targets the active OpticalTeal lens", report);
+                  (emitter.sharedMaterial.name.IndexOf("LaserEmitter", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   emitter.sharedMaterial.name.IndexOf("OpticalTeal", StringComparison.OrdinalIgnoreCase) >= 0),
+                "Live scanner proximity feedback targets the active laser emitter (LED rings + projector)", report);
             Check(origin != null, "Authored beam origin remains assigned", report);
             var lens = scannerVisual.TransformPoint(new Vector3(0f, 0f, 0.085f));
             var lensError = Vector3.Distance(lens, origin.position);
@@ -180,7 +181,7 @@ namespace HelmetInspection.Editor
         static void VerifyEmission(List<string> report)
         {
             foreach (var name in new[] { "SchematicDisplay", "SensorDisplay", "StatusIndicator",
-                         "InspectorScanner_Scanner_OpticalTeal", "MetrologyLab_Lab_WarmDiffuser", "StartEmerald", "ResetBlue" })
+                         "InspectorScanner_Scanner_OpticalTeal", "InspectorScanner_LaserEmitter", "MetrologyLab_Lab_WarmDiffuser", "StartEmerald", "ResetBlue" })
             {
                 var material = AssetDatabase.LoadAssetAtPath<Material>(ArtRoot + "/Generated/Materials/" + name + ".mat");
                 Check(material != null && material.IsKeywordEnabled("_EMISSION") &&

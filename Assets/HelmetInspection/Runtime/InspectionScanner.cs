@@ -41,6 +41,8 @@ namespace HelmetInspection
         public Transform HomeMount => homeMount;
         public float HoleBeamRange => holeBeamRange;
         public bool IgnoresHelmetCollisions => ignoreHelmetCollisions;
+        /// <summary>True while a scan trigger squeeze is in progress (drives the laser sweep visual).</summary>
+        public bool IsTriggerHeld => m_TriggerHeld;
 
         void Awake()
         {

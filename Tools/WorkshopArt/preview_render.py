@@ -38,6 +38,8 @@ SPEC = {
     "GlossBlack": (None, (0.03, 0.03, 0.035), 0.15, 0, 0),
     "ShellWhite": (None, (0.85, 0.85, 0.83), 0.2, 0, 0),
     "ShellBlue": (None, (0.08, 0.22, 0.5), 0.2, 0, 0),
+    "Panels": ("Panels", (1, 1, 1), 0.6, 0, 0),
+    "PanelsLit": ("Panels", (1, 1, 1), 0.45, 0, 0.6),
 }
 
 
@@ -107,9 +109,20 @@ def add_box(name, c, s, mat):
 
 
 navy = solid("navy", (0.03, 0.05, 0.07), 0.4, 0.4)
-add_box("start", (-1.006, 1.54, 2.39), (1.02, 0.90, 0.004), navy)
-add_box("findings", (1.421, 1.55, 2.39), (1.02, 0.90, 0.004), navy)
-add_box("header", (0, 2.50, 2.39), (1.9, 0.22, 0.004), navy)
+# The live canvases are text only now; a few stand-in lines show where their text lands.
+def stand_in_text(txt, pos, size, color, emit=3.0):
+    bpy.ops.object.text_add(location=pos)
+    o = bpy.context.active_object
+    o.data.body = txt
+    o.data.size = size
+    o.data.materials.append(solid("txt", color, 0.5, emit))
+    return o
+
+
+stand_in_text("LISTEN AND FOLLOW", (-1.006 - 0.425, 1.54 + 0.34, 2.388), 0.032, (0.94, 0.70, 0.08))
+stand_in_text("Helmet inspection", (-1.006 - 0.425, 1.54 + 0.22, 2.388), 0.055, (0.93, 0.93, 0.93))
+stand_in_text("QA FINDINGS  00 / 10", (1.421 - 0.425, 1.55 + 0.34, 2.388), 0.04, (0.94, 0.70, 0.08))
+stand_in_text("MODULE 1  /  HELMET DEFECT INSPECTION", (-0.84, 2.49, 2.388), 0.07, (0.93, 0.93, 0.93))
 add_box("plinth", (0.2, 1.31, 2.385), (0.72, 0.54, 0.026), solid("plinth", (0.1, 0.1, 0.1)))
 for x, col in ((0.035, (0.1, 0.7, 0.2)), (0.365, (0.75, 0.1, 0.1))):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.07, location=(x, 1.30, 2.36))
@@ -179,6 +192,7 @@ views = {
     "left": ((1.2, 1.6, -0.4), (-2.4, 1.3, 0.6), 72),
     "right": ((-1.1, 1.6, -0.6), (2.4, 1.3, 0.4), 72),
     "behind": ((0.2, 1.6, 1.4), (-0.5, 1.2, -2.4), 72),
+    "backwall": ((0.15, 1.75, -0.6), (0.15, 1.95, 2.4), 62),
 }
 pick = argv[2].split(",") if len(argv) > 2 else list(views)
 for n in pick:

@@ -73,7 +73,7 @@ namespace HelmetInspection
                 startPanel.SetActive(narration != null);
             SetHotspotsEnabled(true);
             if (objectiveText != null)
-                objectiveText.text = $"ACTIVE INSPECTION  /  FIND ANY {TargetCount} OF {AvailableDefectCount} A2 DEVIATIONS";
+                objectiveText.text = Header("ACTIVE INSPECTION", $"FIND ANY {TargetCount} OF {AvailableDefectCount} A2 DEVIATIONS", HeaderAmber);
             if (detailText != null)
                 detailText.text = "Aim INS-01 at A2.\nMove its glowing tip close to the shell.\nPress the trigger to confirm a finding.";
             PulseHaptics(XRNode.LeftHand, 0.25f, 0.08f);
@@ -139,7 +139,7 @@ namespace HelmetInspection
             if (startPanel != null)
                 startPanel.SetActive(true);
             if (objectiveText != null)
-                objectiveText.text = "MODULE 1  /  HELMET DEFECT INSPECTION";
+                objectiveText.text = Header("MODULE 1", "HELMET DEFECT INSPECTION", HeaderGrey);
             if (detailText != null)
                 detailText.text = "Press START.\nThen inspect A2 with the scanner.\nCompare it against reference helmet A1.";
             SetHotspotsEnabled(false);
@@ -192,13 +192,18 @@ namespace HelmetInspection
             if (completionPanel != null)
                 completionPanel.SetActive(true);
             if (objectiveText != null)
-                objectiveText.text = $"INSPECTION COMPLETE  /  {TargetCount} OF {AvailableDefectCount} DEVIATIONS DOCUMENTED";
+                objectiveText.text = Header("INSPECTION COMPLETE", $"{TargetCount} OF {AvailableDefectCount} DEVIATIONS DOCUMENTED", HeaderGreen);
             if (detailText != null)
                 detailText.text = $"Inspection target reached: {TargetCount} findings.\nA2 was put on hold.\nReview the logged defects.\nPress RESET to repeat the exercise.";
             PulseHaptics(XRNode.LeftHand, 0.7f, 0.18f);
             PulseHaptics(XRNode.RightHand, 0.7f, 0.18f);
             if (narration != null) narration.PlayCompletion();
         }
+
+        // Header lettering follows the training-centre banner: bold white lead, smaller coloured rest.
+        const string HeaderGrey = "#C8CCCE", HeaderAmber = "#F0B214", HeaderGreen = "#5FD38A";
+        static string Header(string lead, string rest, string color) =>
+            $"{lead}  <size=74%><color={color}>/  {rest}</color></size>";
 
         static void PulseHaptics(XRNode node, float amplitude, float duration)
         {

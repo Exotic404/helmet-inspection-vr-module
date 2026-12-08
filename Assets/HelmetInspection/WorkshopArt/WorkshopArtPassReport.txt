@@ -1,14 +1,14 @@
 HELMET INSPECTION MODULE 1 - WORKSHOP ART PASS
-Run: 2026-12-06 23:37
-Materials: 20 URP Lit materials in Assets/HelmetInspection/WorkshopArt/Materials.
-Meshes: 27 built from ArtSource/Workshop/Export with generated lightmap UVs.
-Art: 27 merged static meshes, 17898 triangles, 20 materials, 0 colliders.
+Run: 2026-12-08 12:19
+Materials: 22 URP Lit materials in Assets/HelmetInspection/WorkshopArt/Materials.
+Meshes: 31 built from ArtSource/Workshop/Export with generated lightmap UVs.
+Art: 31 merged static meshes, 18724 triangles, 22 materials, 0 colliders.
 Replaced visuals: 0 old shell/boundary/fixture/bench renderers removed (their colliders untouched).
 Lights: 1 mixed overhead directional (subtractive), 2 baked area lights, 2 baked spots; scanner light unchanged.
 Probes: 486 light probes, 2 box-projected baked reflection probes (256 px).
 Lighting: baked GI (Progressive GPU, 24 texels/m, AO, 3 bounces), Subtractive mixed mode.
 URP: HelmetLabURP shadow distance 5 m (MSAA 4x, HDR False).
-Scene totals: 128 renderers (budget 150), 6 lights (budget 6).
-Bake: 1 lightmap(s) in 9 s.
+Scene totals: 132 renderers (budget 150), 6 lights (budget 6).
+Bake: 2 lightmap(s) in 62 s.
 Previews: 6 images in Assets/HelmetInspection/WorkshopArt/Previews/Workshop_*.png
-RESULT: PASS in 14 s
+RESULT: PASS in 76 s

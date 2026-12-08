@@ -8,6 +8,13 @@
    "triangleCount": 8
   },
   {
+   "name": "WS_Brushed_Detail",
+   "material": "Brushed",
+   "castShadows": true,
+   "vertexCount": 1600,
+   "triangleCount": 1176
+  },
+  {
    "name": "WS_Brushed_Overhead",
    "material": "Brushed",
    "castShadows": false,
@@ -18,8 +25,8 @@
    "name": "WS_Brushed",
    "material": "Brushed",
    "castShadows": true,
-   "vertexCount": 5040,
-   "triangleCount": 2568
+   "vertexCount": 4848,
+   "triangleCount": 2480
   },
   {
    "name": "WS_Cardboard",
@@ -57,18 +64,11 @@
    "triangleCount": 240
   },
   {
-   "name": "WS_GlossBlack_Overhead",
-   "material": "GlossBlack",
-   "castShadows": false,
-   "vertexCount": 408,
-   "triangleCount": 444
-  },
-  {
    "name": "WS_GlossBlack",
    "material": "GlossBlack",
    "castShadows": true,
-   "vertexCount": 1488,
-   "triangleCount": 1460
+   "vertexCount": 672,
+   "triangleCount": 572
   },
   {
    "name": "WS_Hazard",
@@ -76,6 +76,13 @@
    "castShadows": true,
    "vertexCount": 408,
    "triangleCount": 188
+  },
+  {
+   "name": "WS_PaintGraphite_Detail",
+   "material": "PaintGraphite",
+   "castShadows": true,
+   "vertexCount": 864,
+   "triangleCount": 972
   },
   {
    "name": "WS_PaintGraphite_Overhead",
@@ -106,6 +113,13 @@
    "triangleCount": 820
   },
   {
+   "name": "WS_PaintOrange_Detail",
+   "material": "PaintOrange",
+   "castShadows": true,
+   "vertexCount": 192,
+   "triangleCount": 88
+  },
+  {
    "name": "WS_PaintOrange",
    "material": "PaintOrange",
    "castShadows": true,
@@ -125,6 +139,20 @@
    "castShadows": true,
    "vertexCount": 1168,
    "triangleCount": 1072
+  },
+  {
+   "name": "WS_Panels_Detail",
+   "material": "Panels",
+   "castShadows": true,
+   "vertexCount": 12,
+   "triangleCount": 6
+  },
+  {
+   "name": "WS_PanelsLit_Detail",
+   "material": "PanelsLit",
+   "castShadows": true,
+   "vertexCount": 8,
+   "triangleCount": 4
   },
   {
    "name": "WS_Pegboard",
@@ -204,6 +232,8 @@
   "PaintOrange",
   "PaintRed",
   "PaintYellow",
+  "Panels",
+  "PanelsLit",
   "Pegboard",
   "Rubber",
   "ShellBlue",
@@ -212,5 +242,5 @@
   "SignsLit",
   "Wood"
  ],
- "totalTriangles": 17898
+ "totalTriangles": 18724
 }

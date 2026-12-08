@@ -46,3 +46,30 @@ Previews: `Assets/UPRAISEModule1/Previews/Workshop_*.png`.
 
 **UPRAISE Module 1 > Validate and Preview** and **Build Quest APK** now install this workshop
 instead of the retired primitive bay.
+
+## Display, header and scanner pass (December 2026)
+
+- **Instruction displays**: the flat, unlit navy UI plates are hidden. Each canvas now sits on a lit,
+  lightmapped display: powder-coated graphite housing (wainscot paint), orange safety cap, machined
+  lip and corner screws, engraved plate (STATION BRIEFING / QA FINDINGS LOG) and a textured screen face
+  (header band with the banner's orange accent bar, faint measurement grid, footer band).
+- **Module header**: printed graphite sign box in the training-centre banner's style; the live
+  header text uses the banner's lettering (DejaVu Sans Condensed Bold: white lead, smaller grey /
+  amber / green rest).
+- **INS-01**: re-modelled as a handheld stereo laser scanner (two toed-in cameras in blue LED rings,
+  cross-laser projector, status display, over-moulded grip with scan trigger). Same root, grab,
+  socket, beam origin and collider component (hull refitted to the new silhouette).
+- **Laser**: `ScannerLaserVisual` draws two faint laser sheets, a projected laser cross with a soft
+  glow on the surface, a sweep line while the trigger is held, and turns cyan when locked on a finding.
+  Aiming and acquisition are unchanged (the scanner's LineRenderer still carries the end point, hidden).
+
+Regenerate:
+```
+python Tools/WorkshopArt/make_panels.py Assets/HelmetInspection/WorkshopArt/Textures   # writes panels_atlas.json next to the script
+python Tools/WorkshopArt/build_workshop.py --out ArtSource/Workshop/Export --blend ArtSource/Workshop/Workshop.blend
+python Tools/ScannerArt/build_scanner.py --out Assets/HelmetInspection/ArtRefresh/Source \
+    --blend ArtSource/Scanner/HandheldScanner.blend --preview ArtSource/Scanner/HandheldScanner-preview.png
+```
+Then in Unity: **Helmet Inspection > Workshop Art Pass > Restyle Displays and Scanner**, followed by
+**Install, Bake and Preview** (trigger-file tokens: `restyle install verify-art review`).
+Font: DejaVu Sans Condensed Bold (DejaVu / Bitstream Vera licence, `Assets/HelmetInspection/Fonts/DejaVu-LICENSE.txt`).

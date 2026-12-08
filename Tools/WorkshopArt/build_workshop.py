@@ -30,15 +30,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(HERE, "Export")
 os.makedirs(OUT, exist_ok=True)
 ATLAS = json.load(open(os.path.join(HERE, "signs_atlas.json")))["uv"]
+PANELS = json.load(open(os.path.join(HERE, "panels_atlas.json")))["uv"]  # make_panels.py
 
 # material key -> box-projection tile size in metres (texture repeat length)
 MATS = {
     "Concrete": 2.0, "BlockWall": 1.6, "PaintGraphite": 1.0, "PaintLight": 1.0, "PaintOrange": 1.0,
     "PaintYellow": 1.0, "PaintRed": 1.0, "Cardboard": 1.0, "Brushed": 0.5, "Rubber": 0.5, "Wood": 1.0,
     "Pegboard": 0.8, "Hazard": 0.5, "Corrugated": 1.0, "Emissive": 1.0, "Signs": 1.0, "SignsLit": 1.0,
-    "GlossBlack": 1.0, "ShellWhite": 1.0, "ShellBlue": 1.0,
+    "GlossBlack": 1.0, "ShellWhite": 1.0, "ShellBlue": 1.0, "Panels": 1.0, "PanelsLit": 1.0,
 }
 PARTS = []  # (material, bpy object)
+DETAIL = [False]  # while True, new parts go to "_Detail" meshes that get a denser lightmap (small trims)
 
 IX, IZ, CEIL = 2.44, 2.44, 2.965
 
@@ -67,6 +69,7 @@ def _finish(bm, mat, uv_mode="box", smooth_angle=35.0):
     me.set_sharp_from_angle(angle=math.radians(smooth_angle))
     ob = bpy.data.objects.new(mat, me)
     bpy.context.scene.collection.objects.link(ob)
+    ob["detail"] = DETAIL[0]
     PARTS.append((mat, ob))
     return ob
 
@@ -145,6 +148,14 @@ def sign(key, center, right, up, width, mat="Signs"):
     u0, v0, u1, v1 = ATLAS[key]
     aspect = (v1 - v0) / (u1 - u0)
     return quad(mat, center, right, up, width, width * aspect, ATLAS[key])
+
+
+def panel(key, center, right, up, w, h=None, mat="Panels"):
+    """Quad textured from the display / header atlas (make_panels.py). h defaults to the region aspect."""
+    u0, v0, u1, v1 = PANELS[key]
+    if h is None:
+        h = w * (v1 - v0) / (u1 - u0)
+    return quad(mat, center, right, up, w, h, PANELS[key])
 
 
 # Facing helpers: a sign on a wall must face into the room.
@@ -239,25 +250,39 @@ def ceiling():
 # ------------------------------------------------------------------ back wall (instruction wall)
 def back_wall():
     z = IZ
-    # monitor-style bezels around the two world-space instruction canvases
-    for cx, cy, w, h in ((-1.006, 1.54, 1.02, 0.90), (1.421, 1.55, 1.02, 0.90)):
-        t, dz = 0.045, 0.04
-        zc = z - 0.005 - dz / 2  # spans 2.395 .. 2.435
-        box("GlossBlack", (cx, cy + h / 2 + t / 2, zc), (w + 2 * t, t, dz), bevel=0.008, segs=2)
-        box("GlossBlack", (cx, cy - h / 2 - t / 2, zc), (w + 2 * t, t, dz), bevel=0.008, segs=2)
-        box("GlossBlack", (cx - w / 2 - t / 2, cy, zc), (t, h, dz), bevel=0.008, segs=2)
-        box("GlossBlack", (cx + w / 2 + t / 2, cy, zc), (t, h, dz), bevel=0.008, segs=2)
-        box("GlossBlack", (cx, cy, z - 0.006), (w, h, 0.01), bevel=0.0)  # back plate
+    # Instruction displays: powder-coated graphite housings (same paint as the wainscot) with an
+    # orange safety cap, machined corner screws and an engraved plate, around a textured screen face
+    # that sits 2 mm behind each live TextMeshPro canvas (canvases at z 2.39, faces at 2.392).
+    # The trims are only a few cm wide, so they bake into denser "_Detail" lightmap charts.
+    DETAIL[0] = True
+    for cx, cy, w, h, label in ((-1.006, 1.54, 1.02, 0.90, "label_brief"), (1.421, 1.55, 1.02, 0.90, "label_qa")):
+        t, z0 = 0.05, 2.384
+        dz = z - z0
+        zc = z0 + dz / 2
+        box("PaintGraphite", (cx, cy + h / 2 + t / 2, zc), (w + 2 * t, t, dz), bevel=0.01, segs=2)
+        box("PaintGraphite", (cx, cy - h / 2 - t / 2, zc), (w + 2 * t, t, dz), bevel=0.01, segs=2)
+        box("PaintGraphite", (cx - w / 2 - t / 2, cy, zc), (t, h, dz), bevel=0.01, segs=2)
+        box("PaintGraphite", (cx + w / 2 + t / 2, cy, zc), (t, h, dz), bevel=0.01, segs=2)
+        # orange cap along the top edge, like the safety band that caps the wainscot
+        box("PaintOrange", (cx, cy + h / 2 + t + 0.009, zc + 0.002), (w + 2 * t + 0.01, 0.018, dz - 0.004), bevel=0.005)
+        # thin machined lip framing the glass
+        for dy in (1, -1):
+            box("Brushed", (cx, cy + dy * (h / 2 + 0.004), 2.387), (w + 0.016, 0.008, 0.006), bevel=0.002)
+        for dx in (1, -1):
+            box("Brushed", (cx + dx * (w / 2 + 0.004), cy, 2.387), (0.008, h, 0.006), bevel=0.002)
+        # corner screws
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                cyl("Brushed", (cx + sx * (w / 2 + t / 2), cy + sy * (h / 2 + t / 2), z0 - 0.002), 0.008, 0.006,
+                    axis="z", segs=12, bevel=0.002)
+        panel("screen", (cx, cy, 2.392), **BACK, w=w, h=h, mat="PanelsLit")
+        panel(label, (cx - w / 2 + 0.19, cy - h / 2 - t / 2, z0 - 0.0015), **BACK, w=0.30, mat="Panels")
         box("Brushed", (cx, cy - h / 2 - t - 0.025, z - 0.02), (0.30, 0.05, 0.03), bevel=0.004)  # wall mount foot
-    # header bar bezel
+    # module header: a printed graphite sign box in the banner's style (live text sits on top of it)
     cx, cy, w, h = 0.0, 2.50, 1.90, 0.22
-    t, dz = 0.03, 0.035
-    zc = z - 0.005 - dz / 2
-    for dy in (1, -1):
-        box("GlossBlack", (cx, cy + dy * (h / 2 + t / 2), zc), (w + 2 * t, t, dz), bevel=0.006, segs=2)
-    for dx in (1, -1):
-        box("GlossBlack", (cx + dx * (w / 2 + t / 2), cy, zc), (t, h, dz), bevel=0.006, segs=2)
-    box("GlossBlack", (cx, cy, z - 0.006), (w, h, 0.01), bevel=0.0)
+    box("PaintGraphite", (cx, cy, (2.3935 + z) / 2), (w + 0.03, h + 0.03, z - 2.3935), bevel=0.006, segs=2)
+    panel("header", (cx, cy, 2.392), **BACK, w=w, h=h, mat="Panels")
+    DETAIL[0] = False
     # hazard frame around the START / RESET control plinth
     cx, cy, w, h = 0.2, 1.31, 0.72, 0.54
     t = 0.05
@@ -513,7 +538,7 @@ def export():
     groups = {}
     for mat, ob in PARTS:
         miny = min(v.co.y for v in ob.data.vertices)
-        zone = "Overhead" if miny > 2.30 else "Room"
+        zone = "Detail" if ob.get("detail") else "Overhead" if miny > 2.30 else "Room"
         groups.setdefault((mat, zone), []).append(ob)
     manifest = {"meshes": [], "materials": sorted({m for m, _ in groups})}
     total_tris = 0
@@ -542,7 +567,7 @@ def export():
                         uvs += [round(t.x, 4), round(t.y, 4)]
                     tri.append(i)
                 tris += tri
-        name = "WS_" + mat + ("_Overhead" if zone == "Overhead" else "")
+        name = "WS_" + mat + {"Overhead": "_Overhead", "Detail": "_Detail"}.get(zone, "")
         total_tris += len(tris) // 3
         manifest["meshes"].append({"name": name, "material": mat, "castShadows": zone != "Overhead",
                                    "vertexCount": len(verts) // 3,

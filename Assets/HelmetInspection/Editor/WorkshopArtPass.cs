@@ -82,6 +82,8 @@ namespace HelmetInspection.Editor
             ["Emissive"] = new MatSpec { color = new Color(1f, .97f, .92f), smoothness = .3f, emission = new Color(1f, .96f, .88f) * 2.2f, normalScale = 1f },
             ["Signs"] = new MatSpec { tex = "Signs", color = Color.white, smoothness = .3f, normalScale = 1f, emission = Color.black },
             ["SignsLit"] = new MatSpec { tex = "Signs", color = Color.white, smoothness = .4f, normalScale = 1f, emission = Color.white * 1.3f, emissionMap = true },
+            ["Panels"] = new MatSpec { tex = "Panels", color = Color.white, smoothness = .35f, normalScale = 1f, emission = Color.black },
+            ["PanelsLit"] = new MatSpec { tex = "Panels", color = Color.white, smoothness = .45f, normalScale = 1f, emission = Color.white * .9f, emissionMap = true },
             ["GlossBlack"] = M(null, new Color(.03f, .03f, .035f), 0f, .5f, false),
             ["ShellWhite"] = M(null, new Color(.85f, .85f, .83f), 0f, .45f, false),
             ["ShellBlue"] = M(null, new Color(.08f, .22f, .50f), 0f, .45f, false),
@@ -194,7 +196,9 @@ namespace HelmetInspection.Editor
                 var scale = so.FindProperty("m_ScaleInLightmap");
                 if (scale != null)
                 {
-                    scale.floatValue = src.material == "Concrete" || src.material == "Wood" ? 1.5f :
+                    // "_Detail" meshes are the few-cm trims of the displays and header (see build_workshop.py)
+                    scale.floatValue = src.name.EndsWith("_Detail") ? 5f :
+                        src.material == "Concrete" || src.material == "Wood" ? 1.5f :
                         src.material == "Signs" || src.material == "SignsLit" ? .5f : 1f;
                     so.ApplyModifiedPropertiesWithoutUndo();
                 }
@@ -346,7 +350,7 @@ namespace HelmetInspection.Editor
                     var file = Path.GetFileNameWithoutExtension(path);
                     bool normal = file.EndsWith("_Normal");
                     bool mask = file.EndsWith("_Mask");
-                    bool signs = file.Contains("_Signs_");
+                    bool signs = file.Contains("_Signs_") || file.Contains("_Panels_");
                     bool large = file.Contains("Concrete") || file.Contains("BlockWall") || file.Contains("Wood") || file.Contains("Pegboard");
                     ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                     ti.sRGBTexture = !(normal || mask);
@@ -710,6 +714,17 @@ namespace HelmetInspection.Editor
             }
         }
 
+        static void RunLogged(Action<StringBuilder> step)
+        {
+            var log = new StringBuilder();
+            try { step(log); }
+            finally
+            {
+                Directory.CreateDirectory("Builds/Review");
+                File.AppendAllText("Builds/Review/pass_log.txt", $"--- {DateTime.Now:yyyy-MM-dd HH:mm}\n{log}");
+            }
+        }
+
         static void RunAndRecord(string label, Action action, bool append = false)
         {
             var path = AssetRoot + "/TriggerResult.txt";
@@ -760,6 +775,8 @@ namespace HelmetInspection.Editor
                         case "verify-scanner": RunAndRecord("verify-scanner", ScannerReliabilityVerifier.Verify, append: true); break;
                         case "verify-holes": RunAndRecord("verify-holes", ExteriorHoleAccessibilityVerifier.Verify, append: true); break;
                         case "verify-controls": RunAndRecord("verify-controls", SessionControlsVerifier.Verify, append: true); break;
+                        case "restyle": RunAndRecord("restyle", () => RunLogged(ScannerAndDisplayPass.Run), append: true); break;
+                        case "review": RunAndRecord("review", () => RunLogged(ScannerAndDisplayPass.RenderReview), append: true); break;
                     }
                 }
             };
