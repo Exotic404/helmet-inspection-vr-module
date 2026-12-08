@@ -73,3 +73,18 @@ python Tools/ScannerArt/build_scanner.py --out Assets/HelmetInspection/ArtRefres
 Then in Unity: **Helmet Inspection > Workshop Art Pass > Restyle Displays and Scanner**, followed by
 **Install, Bake and Preview** (trigger-file tokens: `restyle install verify-art review`).
 Font: DejaVu Sans Condensed Bold (DejaVu / Bitstream Vera licence, `Assets/HelmetInspection/Fonts/DejaVu-LICENSE.txt`).
+
+## Movable items and prop collision (December 2026)
+
+The workshop is exported **per object** (69 items, 174 selectable objects, in the groups Room, Ceiling,
+Back wall, Left wall, Right wall, Front wall, Workbench, Floor) instead of one merged mesh per material.
+Each item is a GameObject under `ART - Workshop Bay/<group>/`; items with distinct pieces (tool chest
+drawers, casters and top box, each pegboard tool, whiteboard markers and tray, rack shelves, door leaf,
+cabinet doors...) are an empty parent with one child per piece. Every object has its pivot at its bottom
+centre and one submesh per material, so it can be selected, moved, rotated or deleted on its own. Re-running
+**Install, Bake and Preview** keeps the position / rotation / scale of items you moved in the editor.
+Static batching still merges them at build time.
+
+Large floor props get plain static BoxColliders on their big pieces so you cannot walk through them:
+tool chest body and top box, shell rack frame and shelves, fire extinguisher and both bollards (the bench, side bench and PPE cabinet already
+had their original hidden colliders). The clock face is now round.

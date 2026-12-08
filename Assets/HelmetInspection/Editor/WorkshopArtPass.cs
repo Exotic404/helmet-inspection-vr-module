@@ -36,15 +36,31 @@ namespace HelmetInspection.Editor
         const string TriggerFile = AssetRoot + "/RUN_WORKSHOP_ART_PASS.txt";
         public const string ReportPath = AssetRoot + "/WorkshopArtPassReport.txt";
 
+        // One movable item per file (build_workshop.py): vertices relative to its pivot, one submesh per material.
         [Serializable]
         class MeshSource
         {
             public string name;
-            public string material;
+            public string group;
+            public string item;
+            public string itemName;     // WS_<Group>_<Item>; equals name for single-part items
+            public string part;         // empty for single-part items
+            public float[] itemPivot;
+            public float[] pivot;
             public bool castShadows = true;
+            public bool detail;
+            public bool collider;
+            public float lightmapScale = 1f;
             public float[] positions;
             public float[] normals;
             public float[] uv;
+            public Submesh[] submeshes;
+        }
+
+        [Serializable]
+        class Submesh
+        {
+            public string material;
             public int[] triangles;
         }
 
@@ -152,6 +168,14 @@ namespace HelmetInspection.Editor
             // Keep the two instrument displays (START sits beneath them) and the station / control labels
             // from the Metrology Studio, then retire the rest of that presentation (it is in git and can be
             // regenerated with Metrology Studio > Install Blender Art Refresh).
+            // Remember where items were moved to in the editor so a re-install keeps the layout.
+            var placed = new Dictionary<string, (Vector3 p, Quaternion r, Vector3 s)>();
+            var oldArt = environment.transform.Find(ArtRootName);
+            if (oldArt != null)
+                foreach (var t in oldArt.GetComponentsInChildren<Transform>(true))
+                    if (t.name.StartsWith("WS_") && t.parent != oldArt)
+                        placed[t.name] = (t.localPosition, t.localRotation, t.localScale);
+
             var kept = environment.transform.Find(ArtRootName + "/" + KeptGroupName);
             if (kept != null) kept.SetParent(environment.transform, true);
             var previous = environment.transform.Find(ArtRootName);
@@ -179,14 +203,41 @@ namespace HelmetInspection.Editor
             var root = new GameObject(ArtRootName);
             root.transform.SetParent(environment.transform, false);
             if (kept != null) kept.SetParent(root.transform, true);
-            int tris = 0;
+            int tris = 0, colliders = 0, kept_layout = 0;
+            var groups = new Dictionary<string, Transform>();
             foreach (var (mesh, src) in meshes)
             {
+                if (!groups.TryGetValue(src.group, out var parent))
+                {
+                    parent = new GameObject(src.group).transform;
+                    parent.SetParent(root.transform, false);
+                    groups[src.group] = parent;
+                }
+                // multi-part items: an empty item object at the item pivot with one child per part
+                if (!string.IsNullOrEmpty(src.part))
+                {
+                    var holder = parent.Find(src.itemName);
+                    if (holder == null)
+                    {
+                        holder = new GameObject(src.itemName).transform;
+                        holder.SetParent(parent, false);
+                        holder.localPosition = new Vector3(src.itemPivot[0], src.itemPivot[1], src.itemPivot[2]);
+                        if (placed.TryGetValue(src.itemName, out var itemPose)) { Apply(holder, itemPose); kept_layout++; }
+                        GameObjectUtility.SetStaticEditorFlags(holder.gameObject, StaticEditorFlags.ContributeGI |
+                            StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic |
+                            StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic);
+                    }
+                    parent = holder;
+                }
                 var go = new GameObject(mesh.name);
-                go.transform.SetParent(root.transform, false);
+                go.transform.SetParent(parent, false);
+                go.transform.localPosition = string.IsNullOrEmpty(src.part)
+                    ? new Vector3(src.pivot[0], src.pivot[1], src.pivot[2])
+                    : new Vector3(src.pivot[0] - src.itemPivot[0], src.pivot[1] - src.itemPivot[1], src.pivot[2] - src.itemPivot[2]);
+                if (placed.TryGetValue(mesh.name, out var pose)) { Apply(go.transform, pose); kept_layout++; }
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var mr = go.AddComponent<MeshRenderer>();
-                mr.sharedMaterial = materials[src.material];
+                mr.sharedMaterials = src.submeshes.Select(sm => materials[sm.material]).ToArray();
                 mr.shadowCastingMode = src.castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
                 mr.receiveShadows = true;
                 mr.receiveGI = ReceiveGI.Lightmaps;
@@ -196,17 +247,24 @@ namespace HelmetInspection.Editor
                 var scale = so.FindProperty("m_ScaleInLightmap");
                 if (scale != null)
                 {
-                    // "_Detail" meshes are the few-cm trims of the displays and header (see build_workshop.py)
-                    scale.floatValue = src.name.EndsWith("_Detail") ? 5f :
-                        src.material == "Concrete" || src.material == "Wood" ? 1.5f :
-                        src.material == "Signs" || src.material == "SignsLit" ? .5f : 1f;
+                    // detail items (display housings, header) have few-cm trims and bake at 5x density
+                    scale.floatValue = src.lightmapScale > 0f ? src.lightmapScale : 1f;
                     so.ApplyModifiedPropertiesWithoutUndo();
                 }
                 GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.BatchingStatic |
                     StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic);
+                // large floor-standing props block walking (static box, never interacts with gameplay scripts)
+                if (src.collider)
+                {
+                    var box = go.AddComponent<BoxCollider>();
+                    box.center = mesh.bounds.center;
+                    box.size = mesh.bounds.size;
+                    colliders++;
+                }
                 tris += mesh.triangles.Length / 3;
             }
-            log.AppendLine($"Art: {meshes.Count} merged static meshes, {tris} triangles, {materials.Count} materials, 0 colliders.");
+            log.AppendLine($"Art: {meshes.Count} selectable objects in {groups.Count} groups, {tris} triangles, {materials.Count} materials, " +
+                           $"{colliders} prop colliders" + (kept_layout > 0 ? $", {kept_layout} kept their edited placement." : "."));
 
             HideReplacedVisuals(log);
             ConfigureLights(root.transform, log);
@@ -220,7 +278,14 @@ namespace HelmetInspection.Editor
 
             var allRenderers = Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
             var allLights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
-            log.AppendLine($"Scene totals: {allRenderers} renderers (budget 150), {allLights} lights (budget 6).");
+            log.AppendLine($"Scene totals: {allRenderers} renderers (budget 260, static-batched), {allLights} lights (budget 6).");
+        }
+
+        static void Apply(Transform t, (Vector3 p, Quaternion r, Vector3 s) pose)
+        {
+            t.localPosition = pose.p;
+            t.localRotation = pose.r;
+            t.localScale = pose.s;
         }
 
         static void HideReplacedVisuals(StringBuilder log)
@@ -388,7 +453,10 @@ namespace HelmetInspection.Editor
             foreach (var file in Directory.GetFiles(SourceRoot, "*.mesh.json").OrderBy(f => f))
             {
                 var src = JsonUtility.FromJson<MeshSource>(File.ReadAllText(file));
-                if (!Specs.ContainsKey(src.material)) throw new InvalidOperationException("Unknown material " + src.material);
+                if (src.submeshes == null || src.submeshes.Length == 0 || src.pivot == null || src.pivot.Length != 3)
+                    throw new InvalidOperationException(file + " is not a per-item export; rerun Tools/WorkshopArt/build_workshop.py.");
+                foreach (var sm in src.submeshes)
+                    if (!Specs.ContainsKey(sm.material)) throw new InvalidOperationException("Unknown material " + sm.material);
                 int n = src.positions.Length / 3;
                 var v = new Vector3[n];
                 var nn = new Vector3[n];
@@ -404,7 +472,8 @@ namespace HelmetInspection.Editor
                 mesh.SetVertices(v);
                 mesh.SetNormals(nn);
                 mesh.SetUVs(0, uv);
-                mesh.SetTriangles(src.triangles, 0);
+                mesh.subMeshCount = src.submeshes.Length;
+                for (int s = 0; s < src.submeshes.Length; s++) mesh.SetTriangles(src.submeshes[s].triangles, s);
                 mesh.RecalculateBounds();
                 mesh.RecalculateTangents();
                 UnwrapParam.SetDefaults(out var p);
@@ -427,6 +496,13 @@ namespace HelmetInspection.Editor
                 }
                 else AssetDatabase.CreateAsset(mesh, path);
                 list.Add((mesh, src));
+            }
+            // drop mesh assets of items that no longer exist (e.g. the old per-material merges)
+            var current = new HashSet<string>(list.Select(e => e.Item2.name));
+            foreach (var guid in AssetDatabase.FindAssets("t:Mesh", new[] { MeshRoot }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!current.Contains(Path.GetFileNameWithoutExtension(path))) AssetDatabase.DeleteAsset(path);
             }
             AssetDatabase.SaveAssets();
             if (list.Count == 0) throw new InvalidOperationException("No workshop meshes found in " + SourceRoot);

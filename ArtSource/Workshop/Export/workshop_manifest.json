@@ -1,221 +1,4405 @@
 {
- "meshes": [
+ "objects": [
   {
-   "name": "WS_BlockWall",
-   "material": "BlockWall",
+   "name": "WS_Room_Floor",
+   "group": "Room",
+   "item": "Floor",
+   "itemName": "WS_Room_Floor",
+   "part": "",
+   "itemPivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
    "castShadows": true,
-   "vertexCount": 16,
-   "triangleCount": 8
-  },
-  {
-   "name": "WS_Brushed_Detail",
-   "material": "Brushed",
-   "castShadows": true,
-   "vertexCount": 1600,
-   "triangleCount": 1176
-  },
-  {
-   "name": "WS_Brushed_Overhead",
-   "material": "Brushed",
-   "castShadows": false,
-   "vertexCount": 812,
-   "triangleCount": 472
-  },
-  {
-   "name": "WS_Brushed",
-   "material": "Brushed",
-   "castShadows": true,
-   "vertexCount": 4848,
-   "triangleCount": 2480
-  },
-  {
-   "name": "WS_Cardboard",
-   "material": "Cardboard",
-   "castShadows": true,
-   "vertexCount": 672,
-   "triangleCount": 308
-  },
-  {
-   "name": "WS_Concrete",
-   "material": "Concrete",
-   "castShadows": true,
-   "vertexCount": 25,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "Concrete"
+   ],
    "triangleCount": 32
   },
   {
-   "name": "WS_Corrugated_Overhead",
-   "material": "Corrugated",
+   "name": "WS_Room_CeilingDeck",
+   "group": "Room",
+   "item": "Ceiling deck",
+   "itemName": "WS_Room_CeilingDeck",
+   "part": "",
+   "itemPivot": [
+    0.0,
+    2.965,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    2.965,
+    0.0
+   ],
    "castShadows": false,
-   "vertexCount": 292,
-   "triangleCount": 134
-  },
-  {
-   "name": "WS_Corrugated",
-   "material": "Corrugated",
-   "castShadows": true,
-   "vertexCount": 2976,
-   "triangleCount": 1364
-  },
-  {
-   "name": "WS_Emissive_Overhead",
-   "material": "Emissive",
-   "castShadows": false,
-   "vertexCount": 368,
-   "triangleCount": 240
-  },
-  {
-   "name": "WS_GlossBlack",
-   "material": "GlossBlack",
-   "castShadows": true,
-   "vertexCount": 672,
-   "triangleCount": 572
-  },
-  {
-   "name": "WS_Hazard",
-   "material": "Hazard",
-   "castShadows": true,
-   "vertexCount": 408,
-   "triangleCount": 188
-  },
-  {
-   "name": "WS_PaintGraphite_Detail",
-   "material": "PaintGraphite",
-   "castShadows": true,
-   "vertexCount": 864,
-   "triangleCount": 972
-  },
-  {
-   "name": "WS_PaintGraphite_Overhead",
-   "material": "PaintGraphite",
-   "castShadows": false,
-   "vertexCount": 944,
-   "triangleCount": 568
-  },
-  {
-   "name": "WS_PaintGraphite",
-   "material": "PaintGraphite",
-   "castShadows": true,
-   "vertexCount": 5832,
-   "triangleCount": 2980
-  },
-  {
-   "name": "WS_PaintLight_Overhead",
-   "material": "PaintLight",
-   "castShadows": false,
-   "vertexCount": 192,
-   "triangleCount": 216
-  },
-  {
-   "name": "WS_PaintLight",
-   "material": "PaintLight",
-   "castShadows": true,
-   "vertexCount": 1056,
-   "triangleCount": 820
-  },
-  {
-   "name": "WS_PaintOrange_Detail",
-   "material": "PaintOrange",
-   "castShadows": true,
-   "vertexCount": 192,
-   "triangleCount": 88
-  },
-  {
-   "name": "WS_PaintOrange",
-   "material": "PaintOrange",
-   "castShadows": true,
-   "vertexCount": 1905,
-   "triangleCount": 1284
-  },
-  {
-   "name": "WS_PaintRed",
-   "material": "PaintRed",
-   "castShadows": true,
-   "vertexCount": 737,
-   "triangleCount": 712
-  },
-  {
-   "name": "WS_PaintYellow",
-   "material": "PaintYellow",
-   "castShadows": true,
-   "vertexCount": 1168,
-   "triangleCount": 1072
-  },
-  {
-   "name": "WS_Panels_Detail",
-   "material": "Panels",
-   "castShadows": true,
-   "vertexCount": 12,
-   "triangleCount": 6
-  },
-  {
-   "name": "WS_PanelsLit_Detail",
-   "material": "PanelsLit",
-   "castShadows": true,
-   "vertexCount": 8,
-   "triangleCount": 4
-  },
-  {
-   "name": "WS_Pegboard",
-   "material": "Pegboard",
-   "castShadows": true,
-   "vertexCount": 4,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Corrugated"
+   ],
    "triangleCount": 2
   },
   {
-   "name": "WS_Rubber_Overhead",
-   "material": "Rubber",
+   "name": "WS_Room_BackWall_BlockWall",
+   "group": "Room",
+   "item": "Back wall",
+   "itemName": "WS_Room_BackWall",
+   "part": "Block wall",
+   "itemPivot": [
+    0.0,
+    0.0,
+    2.422
+   ],
+   "pivot": [
+    0.0,
+    1.05,
+    2.44
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "BlockWall"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_Room_BackWall_WainscotPanel1",
+   "group": "Room",
+   "item": "Back wall",
+   "itemName": "WS_Room_BackWall",
+   "part": "Wainscot panel 1",
+   "itemPivot": [
+    0.0,
+    0.0,
+    2.422
+   ],
+   "pivot": [
+    -1.83,
+    0.002,
+    2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_BackWall_WainscotPanel2",
+   "group": "Room",
+   "item": "Back wall",
+   "itemName": "WS_Room_BackWall",
+   "part": "Wainscot panel 2",
+   "itemPivot": [
+    0.0,
+    0.0,
+    2.422
+   ],
+   "pivot": [
+    -0.61,
+    0.002,
+    2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_BackWall_WainscotPanel3",
+   "group": "Room",
+   "item": "Back wall",
+   "itemName": "WS_Room_BackWall",
+   "part": "Wainscot panel 3",
+   "itemPivot": [
+    0.0,
+    0.0,
+    2.422
+   ],
+   "pivot": [
+    0.61,
+    0.002,
+    2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_BackWall_WainscotPanel4",
+   "group": "Room",
+   "item": "Back wall",
+   "itemName": "WS_Room_BackWall",
+   "part": "Wainscot panel 4",
+   "itemPivot": [
+    0.0,
+    0.0,
+    2.422
+   ],
+   "pivot": [
+    1.83,
+    0.002,
+    2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_BackWall_SafetyBand",
+   "group": "Room",
+   "item": "Back wall",
+   "itemName": "WS_Room_BackWall",
+   "part": "Safety band",
+   "itemPivot": [
+    0.0,
+    0.0,
+    2.422
+   ],
+   "pivot": [
+    0.0,
+    1.045,
+    2.422
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintOrange"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_BackWall_CoveBase",
+   "group": "Room",
+   "item": "Back wall",
+   "itemName": "WS_Room_BackWall",
+   "part": "Cove base",
+   "itemPivot": [
+    0.0,
+    0.0,
+    2.422
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    2.41
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Rubber"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_FrontWall_BlockWall",
+   "group": "Room",
+   "item": "Front wall",
+   "itemName": "WS_Room_FrontWall",
+   "part": "Block wall",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -2.422
+   ],
+   "pivot": [
+    0.0,
+    1.05,
+    -2.44
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "BlockWall"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_Room_FrontWall_WainscotPanel1",
+   "group": "Room",
+   "item": "Front wall",
+   "itemName": "WS_Room_FrontWall",
+   "part": "Wainscot panel 1",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -2.422
+   ],
+   "pivot": [
+    1.83,
+    0.002,
+    -2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_FrontWall_WainscotPanel2",
+   "group": "Room",
+   "item": "Front wall",
+   "itemName": "WS_Room_FrontWall",
+   "part": "Wainscot panel 2",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -2.422
+   ],
+   "pivot": [
+    0.61,
+    0.002,
+    -2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_FrontWall_WainscotPanel3",
+   "group": "Room",
+   "item": "Front wall",
+   "itemName": "WS_Room_FrontWall",
+   "part": "Wainscot panel 3",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -2.422
+   ],
+   "pivot": [
+    -0.61,
+    0.002,
+    -2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_FrontWall_WainscotPanel4",
+   "group": "Room",
+   "item": "Front wall",
+   "itemName": "WS_Room_FrontWall",
+   "part": "Wainscot panel 4",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -2.422
+   ],
+   "pivot": [
+    -1.83,
+    0.002,
+    -2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_FrontWall_SafetyBand",
+   "group": "Room",
+   "item": "Front wall",
+   "itemName": "WS_Room_FrontWall",
+   "part": "Safety band",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -2.422
+   ],
+   "pivot": [
+    0.0,
+    1.045,
+    -2.422
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintOrange"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_FrontWall_CoveBase",
+   "group": "Room",
+   "item": "Front wall",
+   "itemName": "WS_Room_FrontWall",
+   "part": "Cove base",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -2.422
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -2.41
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Rubber"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_LeftWall_BlockWall",
+   "group": "Room",
+   "item": "Left wall",
+   "itemName": "WS_Room_LeftWall",
+   "part": "Block wall",
+   "itemPivot": [
+    -2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    -2.44,
+    1.05,
+    0.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "BlockWall"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_Room_LeftWall_WainscotPanel1",
+   "group": "Room",
+   "item": "Left wall",
+   "itemName": "WS_Room_LeftWall",
+   "part": "Wainscot panel 1",
+   "itemPivot": [
+    -2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    -2.428,
+    0.002,
+    -1.83
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_LeftWall_WainscotPanel2",
+   "group": "Room",
+   "item": "Left wall",
+   "itemName": "WS_Room_LeftWall",
+   "part": "Wainscot panel 2",
+   "itemPivot": [
+    -2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    -2.428,
+    0.002,
+    -0.61
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_LeftWall_WainscotPanel3",
+   "group": "Room",
+   "item": "Left wall",
+   "itemName": "WS_Room_LeftWall",
+   "part": "Wainscot panel 3",
+   "itemPivot": [
+    -2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    -2.428,
+    0.002,
+    0.61
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_LeftWall_WainscotPanel4",
+   "group": "Room",
+   "item": "Left wall",
+   "itemName": "WS_Room_LeftWall",
+   "part": "Wainscot panel 4",
+   "itemPivot": [
+    -2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    -2.428,
+    0.002,
+    1.83
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_LeftWall_SafetyBand",
+   "group": "Room",
+   "item": "Left wall",
+   "itemName": "WS_Room_LeftWall",
+   "part": "Safety band",
+   "itemPivot": [
+    -2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    -2.422,
+    1.045,
+    0.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintOrange"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_LeftWall_CoveBase",
+   "group": "Room",
+   "item": "Left wall",
+   "itemName": "WS_Room_LeftWall",
+   "part": "Cove base",
+   "itemPivot": [
+    -2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    -2.41,
+    0.0,
+    0.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Rubber"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_RightWall_BlockWall",
+   "group": "Room",
+   "item": "Right wall",
+   "itemName": "WS_Room_RightWall",
+   "part": "Block wall",
+   "itemPivot": [
+    2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    2.44,
+    1.05,
+    0.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "BlockWall"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_Room_RightWall_WainscotPanel1",
+   "group": "Room",
+   "item": "Right wall",
+   "itemName": "WS_Room_RightWall",
+   "part": "Wainscot panel 1",
+   "itemPivot": [
+    2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    2.428,
+    0.002,
+    1.83
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_RightWall_WainscotPanel2",
+   "group": "Room",
+   "item": "Right wall",
+   "itemName": "WS_Room_RightWall",
+   "part": "Wainscot panel 2",
+   "itemPivot": [
+    2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    2.428,
+    0.002,
+    0.61
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_RightWall_WainscotPanel3",
+   "group": "Room",
+   "item": "Right wall",
+   "itemName": "WS_Room_RightWall",
+   "part": "Wainscot panel 3",
+   "itemPivot": [
+    2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    2.428,
+    0.002,
+    -0.61
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_RightWall_WainscotPanel4",
+   "group": "Room",
+   "item": "Right wall",
+   "itemName": "WS_Room_RightWall",
+   "part": "Wainscot panel 4",
+   "itemPivot": [
+    2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    2.428,
+    0.002,
+    -1.83
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_RightWall_SafetyBand",
+   "group": "Room",
+   "item": "Right wall",
+   "itemName": "WS_Room_RightWall",
+   "part": "Safety band",
+   "itemPivot": [
+    2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    2.422,
+    1.045,
+    0.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintOrange"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_RightWall_CoveBase",
+   "group": "Room",
+   "item": "Right wall",
+   "itemName": "WS_Room_RightWall",
+   "part": "Cove base",
+   "itemPivot": [
+    2.422,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    2.41,
+    0.0,
+    0.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Rubber"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Room_CornerGuardFrontLeft",
+   "group": "Room",
+   "item": "Corner guard front left",
+   "itemName": "WS_Room_CornerGuardFrontLeft",
+   "part": "",
+   "itemPivot": [
+    -2.41,
+    0.02,
+    -2.41
+   ],
+   "pivot": [
+    -2.41,
+    0.02,
+    -2.41
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_Room_CornerGuardBackLeft",
+   "group": "Room",
+   "item": "Corner guard back left",
+   "itemName": "WS_Room_CornerGuardBackLeft",
+   "part": "",
+   "itemPivot": [
+    -2.41,
+    0.02,
+    2.41
+   ],
+   "pivot": [
+    -2.41,
+    0.02,
+    2.41
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_Room_CornerGuardFrontRight",
+   "group": "Room",
+   "item": "Corner guard front right",
+   "itemName": "WS_Room_CornerGuardFrontRight",
+   "part": "",
+   "itemPivot": [
+    2.41,
+    0.02,
+    -2.41
+   ],
+   "pivot": [
+    2.41,
+    0.02,
+    -2.41
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_Room_CornerGuardBackRight",
+   "group": "Room",
+   "item": "Corner guard back right",
+   "itemName": "WS_Room_CornerGuardBackRight",
+   "part": "",
+   "itemPivot": [
+    2.41,
+    0.02,
+    2.41
+   ],
+   "pivot": [
+    2.41,
+    0.02,
+    2.41
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_Ceiling_IBeams",
+   "group": "Ceiling",
+   "item": "I-beams",
+   "itemName": "WS_Ceiling_IBeams",
+   "part": "",
+   "itemPivot": [
+    0.0,
+    2.743,
+    0.4
+   ],
+   "pivot": [
+    0.0,
+    2.743,
+    0.4
+   ],
    "castShadows": false,
-   "vertexCount": 120,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 264
+  },
+  {
+   "name": "WS_Ceiling_LEDFixtureLeft_Housing",
+   "group": "Ceiling",
+   "item": "LED fixture left",
+   "itemName": "WS_Ceiling_LEDFixtureLeft",
+   "part": "Housing",
+   "itemPivot": [
+    -0.9,
+    2.654,
+    -0.2
+   ],
+   "pivot": [
+    -0.9,
+    2.6625,
+    -0.2
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_Ceiling_LEDFixtureLeft_Diffuser",
+   "group": "Ceiling",
+   "item": "LED fixture left",
+   "itemName": "WS_Ceiling_LEDFixtureLeft",
+   "part": "Diffuser",
+   "itemPivot": [
+    -0.9,
+    2.654,
+    -0.2
+   ],
+   "pivot": [
+    -0.9,
+    2.654,
+    -0.2
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Emissive"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Ceiling_LEDFixtureLeft_HangerRods",
+   "group": "Ceiling",
+   "item": "LED fixture left",
+   "itemName": "WS_Ceiling_LEDFixtureLeft",
+   "part": "Hanger rods",
+   "itemPivot": [
+    -0.9,
+    2.654,
+    -0.2
+   ],
+   "pivot": [
+    -0.9,
+    2.72,
+    -0.2
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 40
+  },
+  {
+   "name": "WS_Ceiling_LEDFixtureRight_Housing",
+   "group": "Ceiling",
+   "item": "LED fixture right",
+   "itemName": "WS_Ceiling_LEDFixtureRight",
+   "part": "Housing",
+   "itemPivot": [
+    0.9,
+    2.654,
+    -0.2
+   ],
+   "pivot": [
+    0.9,
+    2.6625,
+    -0.2
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_Ceiling_LEDFixtureRight_Diffuser",
+   "group": "Ceiling",
+   "item": "LED fixture right",
+   "itemName": "WS_Ceiling_LEDFixtureRight",
+   "part": "Diffuser",
+   "itemPivot": [
+    0.9,
+    2.654,
+    -0.2
+   ],
+   "pivot": [
+    0.9,
+    2.654,
+    -0.2
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Emissive"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Ceiling_LEDFixtureRight_HangerRods",
+   "group": "Ceiling",
+   "item": "LED fixture right",
+   "itemName": "WS_Ceiling_LEDFixtureRight",
+   "part": "Hanger rods",
+   "itemPivot": [
+    0.9,
+    2.654,
+    -0.2
+   ],
+   "pivot": [
+    0.9,
+    2.72,
+    -0.2
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 40
+  },
+  {
+   "name": "WS_Ceiling_InspectionSpotA1",
+   "group": "Ceiling",
+   "item": "Inspection spot A1",
+   "itemName": "WS_Ceiling_InspectionSpotA1",
+   "part": "",
+   "itemPivot": [
+    -0.75,
+    2.41,
+    0.32
+   ],
+   "pivot": [
+    -0.75,
+    2.41,
+    0.32
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Emissive",
+    "PaintGraphite"
+   ],
+   "triangleCount": 172
+  },
+  {
+   "name": "WS_Ceiling_InspectionSpotA2",
+   "group": "Ceiling",
+   "item": "Inspection spot A2",
+   "itemName": "WS_Ceiling_InspectionSpotA2",
+   "part": "",
+   "itemPivot": [
+    0.75,
+    2.41,
+    0.32
+   ],
+   "pivot": [
+    0.75,
+    2.41,
+    0.32
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Emissive",
+    "PaintGraphite"
+   ],
+   "triangleCount": 172
+  },
+  {
+   "name": "WS_Ceiling_Duct_Duct",
+   "group": "Ceiling",
+   "item": "Duct",
+   "itemName": "WS_Ceiling_Duct",
+   "part": "Duct",
+   "itemPivot": [
+    2.05,
+    2.44,
+    0.0
+   ],
+   "pivot": [
+    2.05,
+    2.46,
+    0.0
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 92
+  },
+  {
+   "name": "WS_Ceiling_Duct_Hanger1",
+   "group": "Ceiling",
+   "item": "Duct",
+   "itemName": "WS_Ceiling_Duct",
+   "part": "Hanger 1",
+   "itemPivot": [
+    2.05,
+    2.44,
+    0.0
+   ],
+   "pivot": [
+    2.05,
+    2.44,
+    -1.6
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 32
+  },
+  {
+   "name": "WS_Ceiling_Duct_Hanger2",
+   "group": "Ceiling",
+   "item": "Duct",
+   "itemName": "WS_Ceiling_Duct",
+   "part": "Hanger 2",
+   "itemPivot": [
+    2.05,
+    2.44,
+    0.0
+   ],
+   "pivot": [
+    2.05,
+    2.44,
+    0.0
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 32
+  },
+  {
+   "name": "WS_Ceiling_Duct_Hanger3",
+   "group": "Ceiling",
+   "item": "Duct",
+   "itemName": "WS_Ceiling_Duct",
+   "part": "Hanger 3",
+   "itemPivot": [
+    2.05,
+    2.44,
+    0.0
+   ],
+   "pivot": [
+    2.05,
+    2.44,
+    1.6
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 32
+  },
+  {
+   "name": "WS_Ceiling_CableTray_Tray",
+   "group": "Ceiling",
+   "item": "Cable tray",
+   "itemName": "WS_Ceiling_CableTray",
+   "part": "Tray",
+   "itemPivot": [
+    -2.15,
+    2.696,
+    0.0
+   ],
+   "pivot": [
+    -2.15,
+    2.696,
+    0.0
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 164
+  },
+  {
+   "name": "WS_Ceiling_CableTray_Cables",
+   "group": "Ceiling",
+   "item": "Cable tray",
+   "itemName": "WS_Ceiling_CableTray",
+   "part": "Cables",
+   "itemPivot": [
+    -2.15,
+    2.696,
+    0.0
+   ],
+   "pivot": [
+    -2.17,
+    2.704,
+    0.0
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Rubber"
+   ],
    "triangleCount": 84
   },
   {
-   "name": "WS_Rubber",
-   "material": "Rubber",
+   "name": "WS_BackWall_DisplayBriefing_Housing",
+   "group": "Back wall",
+   "item": "Display briefing",
+   "itemName": "WS_BackWall_DisplayBriefing",
+   "part": "Housing",
+   "itemPivot": [
+    -1.006,
+    0.99,
+    2.4095
+   ],
+   "pivot": [
+    -1.006,
+    1.04,
+    2.4095
+   ],
    "castShadows": true,
-   "vertexCount": 1480,
-   "triangleCount": 1120
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite",
+    "PaintOrange"
+   ],
+   "triangleCount": 1020
   },
   {
-   "name": "WS_ShellBlue",
-   "material": "ShellBlue",
+   "name": "WS_BackWall_DisplayBriefing_Screen",
+   "group": "Back wall",
+   "item": "Display briefing",
+   "itemName": "WS_BackWall_DisplayBriefing",
+   "part": "Screen",
+   "itemPivot": [
+    -1.006,
+    0.99,
+    2.4095
+   ],
+   "pivot": [
+    -1.006,
+    1.09,
+    2.392
+   ],
    "castShadows": true,
-   "vertexCount": 402,
-   "triangleCount": 548
-  },
-  {
-   "name": "WS_ShellWhite",
-   "material": "ShellWhite",
-   "castShadows": true,
-   "vertexCount": 724,
-   "triangleCount": 1040
-  },
-  {
-   "name": "WS_Signs_Overhead",
-   "material": "Signs",
-   "castShadows": false,
-   "vertexCount": 4,
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "PanelsLit"
+   ],
    "triangleCount": 2
   },
   {
-   "name": "WS_Signs",
-   "material": "Signs",
+   "name": "WS_BackWall_DisplayBriefing_NamePlate",
+   "group": "Back wall",
+   "item": "Display briefing",
+   "itemName": "WS_BackWall_DisplayBriefing",
+   "part": "Name plate",
+   "itemPivot": [
+    -1.006,
+    0.99,
+    2.4095
+   ],
+   "pivot": [
+    -1.326,
+    1.0439,
+    2.3825
+   ],
    "castShadows": true,
-   "vertexCount": 64,
-   "triangleCount": 32
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "Panels"
+   ],
+   "triangleCount": 2
   },
   {
-   "name": "WS_SignsLit",
-   "material": "SignsLit",
+   "name": "WS_BackWall_DisplayBriefing_WallMount",
+   "group": "Back wall",
+   "item": "Display briefing",
+   "itemName": "WS_BackWall_DisplayBriefing",
+   "part": "Wall mount",
+   "itemPivot": [
+    -1.006,
+    0.99,
+    2.4095
+   ],
+   "pivot": [
+    -1.006,
+    0.99,
+    2.42
+   ],
    "castShadows": true,
-   "vertexCount": 8,
-   "triangleCount": 4
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
   },
   {
-   "name": "WS_Wood",
-   "material": "Wood",
+   "name": "WS_BackWall_DisplayQAFindings_Housing",
+   "group": "Back wall",
+   "item": "Display QA findings",
+   "itemName": "WS_BackWall_DisplayQAFindings",
+   "part": "Housing",
+   "itemPivot": [
+    1.421,
+    1.0,
+    2.4095
+   ],
+   "pivot": [
+    1.421,
+    1.05,
+    2.4095
+   ],
    "castShadows": true,
-   "vertexCount": 288,
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite",
+    "PaintOrange"
+   ],
+   "triangleCount": 1020
+  },
+  {
+   "name": "WS_BackWall_DisplayQAFindings_Screen",
+   "group": "Back wall",
+   "item": "Display QA findings",
+   "itemName": "WS_BackWall_DisplayQAFindings",
+   "part": "Screen",
+   "itemPivot": [
+    1.421,
+    1.0,
+    2.4095
+   ],
+   "pivot": [
+    1.421,
+    1.1,
+    2.392
+   ],
+   "castShadows": true,
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "PanelsLit"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_BackWall_DisplayQAFindings_NamePlate",
+   "group": "Back wall",
+   "item": "Display QA findings",
+   "itemName": "WS_BackWall_DisplayQAFindings",
+   "part": "Name plate",
+   "itemPivot": [
+    1.421,
+    1.0,
+    2.4095
+   ],
+   "pivot": [
+    1.101,
+    1.0539,
+    2.3825
+   ],
+   "castShadows": true,
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "Panels"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_BackWall_DisplayQAFindings_WallMount",
+   "group": "Back wall",
+   "item": "Display QA findings",
+   "itemName": "WS_BackWall_DisplayQAFindings",
+   "part": "Wall mount",
+   "itemPivot": [
+    1.421,
+    1.0,
+    2.4095
+   ],
+   "pivot": [
+    1.421,
+    1.0,
+    2.42
+   ],
+   "castShadows": true,
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_BackWall_ModuleHeader_Backing",
+   "group": "Back wall",
+   "item": "Module header",
+   "itemName": "WS_BackWall_ModuleHeader",
+   "part": "Backing",
+   "itemPivot": [
+    0.0,
+    2.375,
+    2.416
+   ],
+   "pivot": [
+    0.0,
+    2.375,
+    2.4167
+   ],
+   "castShadows": false,
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_BackWall_ModuleHeader_HeaderSign",
+   "group": "Back wall",
+   "item": "Module header",
+   "itemName": "WS_BackWall_ModuleHeader",
+   "part": "Header sign",
+   "itemPivot": [
+    0.0,
+    2.375,
+    2.416
+   ],
+   "pivot": [
+    0.0,
+    2.39,
+    2.392
+   ],
+   "castShadows": false,
+   "detail": true,
+   "collider": false,
+   "lightmapScale": 5.0,
+   "materials": [
+    "Panels"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_BackWall_ControlHazardFrame",
+   "group": "Back wall",
+   "item": "Control hazard frame",
+   "itemName": "WS_BackWall_ControlHazardFrame",
+   "part": "",
+   "itemPivot": [
+    0.2,
+    0.99,
+    2.422
+   ],
+   "pivot": [
+    0.2,
+    0.99,
+    2.422
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Hazard"
+   ],
+   "triangleCount": 176
+  },
+  {
+   "name": "WS_BackWall_UPRAISEBanner_Sign",
+   "group": "Back wall",
+   "item": "UPRAISE banner",
+   "itemName": "WS_BackWall_UPRAISEBanner",
+   "part": "Sign",
+   "itemPivot": [
+    0.0,
+    2.63,
+    2.432
+   ],
+   "pivot": [
+    0.0,
+    2.64,
+    2.424
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_BackWall_UPRAISEBanner_Backing",
+   "group": "Back wall",
+   "item": "UPRAISE banner",
+   "itemName": "WS_BackWall_UPRAISEBanner",
+   "part": "Backing",
+   "itemPivot": [
+    0.0,
+    2.63,
+    2.432
+   ],
+   "pivot": [
+    0.0,
+    2.63,
+    2.434
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_BackWall_BayPlate",
+   "group": "Back wall",
+   "item": "Bay plate",
+   "itemName": "WS_BackWall_BayPlate",
+   "part": "",
+   "itemPivot": [
+    1.45,
+    2.2014,
+    2.428
+   ],
+   "pivot": [
+    1.45,
+    2.2014,
+    2.428
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_BackWall_Clock_Body",
+   "group": "Back wall",
+   "item": "Clock",
+   "itemName": "WS_BackWall_Clock",
+   "part": "Body",
+   "itemPivot": [
+    -1.45,
+    2.255,
+    2.414
+   ],
+   "pivot": [
+    -1.45,
+    2.255,
+    2.415
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 252
+  },
+  {
+   "name": "WS_BackWall_Clock_Face",
+   "group": "Back wall",
+   "item": "Clock",
+   "itemName": "WS_BackWall_Clock",
+   "part": "Face",
+   "itemPivot": [
+    -1.45,
+    2.255,
+    2.414
+   ],
+   "pivot": [
+    -1.45,
+    2.274,
+    2.393
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 48
+  },
+  {
+   "name": "WS_BackWall_FirstAidCabinet_Cabinet",
+   "group": "Back wall",
+   "item": "First-aid cabinet",
+   "itemName": "WS_BackWall_FirstAidCabinet",
+   "part": "Cabinet",
+   "itemPivot": [
+    2.19,
+    1.42,
+    2.3695
+   ],
+   "pivot": [
+    2.19,
+    1.42,
+    2.37
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_BackWall_FirstAidCabinet_Sign",
+   "group": "Back wall",
+   "item": "First-aid cabinet",
+   "itemName": "WS_BackWall_FirstAidCabinet",
+   "part": "Sign",
+   "itemPivot": [
+    2.19,
+    1.42,
+    2.3695
+   ],
+   "pivot": [
+    2.19,
+    1.52,
+    2.299
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_BackWall_ElectricalBoard_Box",
+   "group": "Back wall",
+   "item": "Electrical board",
+   "itemName": "WS_BackWall_ElectricalBoard",
+   "part": "Box",
+   "itemPivot": [
+    -2.0,
+    1.74,
+    2.35
+   ],
+   "pivot": [
+    -2.0,
+    1.74,
+    2.36
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_BackWall_ElectricalBoard_DoorPanel",
+   "group": "Back wall",
+   "item": "Electrical board",
+   "itemName": "WS_BackWall_ElectricalBoard",
+   "part": "Door panel",
+   "itemPivot": [
+    -2.0,
+    1.74,
+    2.35
+   ],
+   "pivot": [
+    -2.0,
+    1.78,
+    2.278
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_BackWall_ElectricalBoard_Sign",
+   "group": "Back wall",
+   "item": "Electrical board",
+   "itemName": "WS_BackWall_ElectricalBoard",
+   "part": "Sign",
+   "itemPivot": [
+    -2.0,
+    1.74,
+    2.35
+   ],
+   "pivot": [
+    -2.0,
+    2.0993,
+    2.273
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_BackWall_ElectricalBoard_Handle",
+   "group": "Back wall",
+   "item": "Electrical board",
+   "itemName": "WS_BackWall_ElectricalBoard",
+   "part": "Handle",
+   "itemPivot": [
+    -2.0,
+    1.74,
+    2.35
+   ],
+   "pivot": [
+    -1.8,
+    1.95,
+    2.27
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_BackWall_ConduitAndSocket",
+   "group": "Back wall",
+   "item": "Conduit and socket",
+   "itemName": "WS_BackWall_ConduitAndSocket",
+   "part": "",
+   "itemPivot": [
+    -2.28,
+    1.15,
+    2.4
+   ],
+   "pivot": [
+    -2.28,
+    1.15,
+    2.4
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight",
+    "PaintOrange"
+   ],
+   "triangleCount": 116
+  },
+  {
+   "name": "WS_LeftWall_PPECabinet_CabinetBody",
+   "group": "Left wall",
+   "item": "PPE cabinet",
+   "itemName": "WS_LeftWall_PPECabinet",
+   "part": "Cabinet body",
+   "itemPivot": [
+    -2.1665,
+    0.0,
+    1.68
+   ],
+   "pivot": [
+    -2.18,
+    0.02,
+    1.68
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_LeftWall_PPECabinet_DoorFront",
+   "group": "Left wall",
+   "item": "PPE cabinet",
+   "itemName": "WS_LeftWall_PPECabinet",
+   "part": "Door front",
+   "itemPivot": [
+    -2.1665,
+    0.0,
+    1.68
+   ],
+   "pivot": [
+    -1.927,
+    0.18,
+    1.602
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite",
+    "PaintLight"
+   ],
+   "triangleCount": 148
+  },
+  {
+   "name": "WS_LeftWall_PPECabinet_DoorBack",
+   "group": "Left wall",
+   "item": "PPE cabinet",
+   "itemName": "WS_LeftWall_PPECabinet",
+   "part": "Door back",
+   "itemPivot": [
+    -2.1665,
+    0.0,
+    1.68
+   ],
+   "pivot": [
+    -1.927,
+    0.18,
+    1.758
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite",
+    "PaintLight"
+   ],
+   "triangleCount": 148
+  },
+  {
+   "name": "WS_LeftWall_PPECabinet_Label",
+   "group": "Left wall",
+   "item": "PPE cabinet",
+   "itemName": "WS_LeftWall_PPECabinet",
+   "part": "Label",
+   "itemPivot": [
+    -2.1665,
+    0.0,
+    1.68
+   ],
+   "pivot": [
+    -1.927,
+    1.1133,
+    1.68
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_LeftWall_PPECabinet_Plinth",
+   "group": "Left wall",
+   "item": "PPE cabinet",
+   "itemName": "WS_LeftWall_PPECabinet",
+   "part": "Plinth",
+   "itemPivot": [
+    -2.1665,
+    0.0,
+    1.68
+   ],
+   "pivot": [
+    -2.18,
+    0.0,
+    1.68
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_LeftWall_GlovesSign",
+   "group": "Left wall",
+   "item": "Gloves sign",
+   "itemName": "WS_LeftWall_GlovesSign",
+   "part": "",
+   "itemPivot": [
+    -2.434,
+    1.87,
+    1.68
+   ],
+   "pivot": [
+    -2.434,
+    1.87,
+    1.68
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_ChestBody",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Chest body",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.18,
+    0.12,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintOrange"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_Drawer5",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Drawer 5",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -1.938,
+    0.217,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite"
+   ],
+   "triangleCount": 56
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_Drawer4",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Drawer 4",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -1.938,
+    0.372,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite"
+   ],
+   "triangleCount": 56
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_Drawer3",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Drawer 3",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -1.938,
+    0.527,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite"
+   ],
+   "triangleCount": 56
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_Drawer2",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Drawer 2",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -1.938,
+    0.682,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite"
+   ],
+   "triangleCount": 56
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_Drawer1",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Drawer 1",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -1.938,
+    0.837,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintGraphite"
+   ],
+   "triangleCount": 56
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_TopMat",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Top mat",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.18,
+    0.959,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Rubber"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_TopBox",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Top box",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.1935,
+    0.975,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintOrange"
+   ],
+   "triangleCount": 240
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_Label",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Label",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.008,
+    1.1967,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_CasterFrontWallSide",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Caster front wall side",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.34,
+    0.0,
+    0.36
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Rubber"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_CasterFrontOuter",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Caster front outer",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.02,
+    0.0,
+    0.36
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Rubber"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_CasterBackWallSide",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Caster back wall side",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.34,
+    0.0,
+    1.1
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Rubber"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_CasterBackOuter",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Caster back outer",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.02,
+    0.0,
+    1.1
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Rubber"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_ToolChest_SideHandle",
+   "group": "Left wall",
+   "item": "Tool chest",
+   "itemName": "WS_LeftWall_ToolChest",
+   "part": "Side handle",
+   "itemPivot": [
+    -2.17,
+    0.0,
+    0.7532
+   ],
+   "pivot": [
+    -2.18,
+    0.788,
+    1.2
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 36
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Board",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Board",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.427,
+    1.335,
+    0.73
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Pegboard"
+   ],
+   "triangleCount": 46
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Wrench1",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Wrench 1",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.767,
+    0.3
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Wrench2",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Wrench 2",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.754,
+    0.375
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Wrench3",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Wrench 3",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.741,
+    0.45
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Wrench4",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Wrench 4",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.728,
+    0.525
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Wrench5",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Wrench 5",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.715,
+    0.6
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Wrench6",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Wrench 6",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.702,
+    0.675
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Screwdriver1",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Screwdriver 1",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.39,
+    1.79,
+    0.8
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintYellow"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Screwdriver2",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Screwdriver 2",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.39,
+    1.79,
+    0.855
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintRed"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Screwdriver3",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Screwdriver 3",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.39,
+    1.79,
+    0.91
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintYellow"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Screwdriver4",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Screwdriver 4",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.39,
+    1.79,
+    0.965
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintRed"
+   ],
+   "triangleCount": 96
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Hammer",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Hammer",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.39,
+    1.47,
+    1.08
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite",
+    "Wood"
+   ],
+   "triangleCount": 88
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_Pliers",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Pliers",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.4949,
+    0.42
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintRed"
+   ],
+   "triangleCount": 176
+  },
+  {
+   "name": "WS_LeftWall_PegboardWithTools_TorqueWrench",
+   "group": "Left wall",
+   "item": "Pegboard with tools",
+   "itemName": "WS_LeftWall_PegboardWithTools",
+   "part": "Torque wrench",
+   "itemPivot": [
+    -2.4065,
+    1.335,
+    0.73
+   ],
+   "pivot": [
+    -2.4,
+    1.506,
+    0.68
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "Rubber"
+   ],
+   "triangleCount": 80
+  },
+  {
+   "name": "WS_LeftWall_QAQueueMonitor_Monitor",
+   "group": "Left wall",
+   "item": "QA queue monitor",
+   "itemName": "WS_LeftWall_QAQueueMonitor",
+   "part": "Monitor",
+   "itemPivot": [
+    -2.4132,
+    1.52,
+    -0.62
+   ],
+   "pivot": [
+    -2.41,
+    1.52,
+    -0.62
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "GlossBlack"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_LeftWall_QAQueueMonitor_Screen",
+   "group": "Left wall",
+   "item": "QA queue monitor",
+   "itemName": "WS_LeftWall_QAQueueMonitor",
+   "part": "Screen",
+   "itemPivot": [
+    -2.4132,
+    1.52,
+    -0.62
+   ],
+   "pivot": [
+    -2.3885,
+    1.5661,
+    -0.62
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "SignsLit"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_LeftWall_QAQueueMonitor_WallBracket",
+   "group": "Left wall",
+   "item": "QA queue monitor",
+   "itemName": "WS_LeftWall_QAQueueMonitor",
+   "part": "Wall bracket",
+   "itemPivot": [
+    -2.4132,
+    1.52,
+    -0.62
+   ],
+   "pivot": [
+    -2.428,
+    1.63,
+    -0.62
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_LeftWall_EyeProtectionSign",
+   "group": "Left wall",
+   "item": "Eye protection sign",
+   "itemName": "WS_LeftWall_EyeProtectionSign",
+   "part": "",
+   "itemPivot": [
+    -2.434,
+    1.49,
+    -1.55
+   ],
+   "pivot": [
+    -2.434,
+    1.49,
+    -1.55
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_LeftWall_FireExtinguisher_Sign",
+   "group": "Left wall",
+   "item": "Fire extinguisher",
+   "itemName": "WS_LeftWall_FireExtinguisher",
+   "part": "Sign",
+   "itemPivot": [
+    -2.3395,
+    0.33,
+    -2.05
+   ],
+   "pivot": [
+    -2.434,
+    1.266,
+    -2.05
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_LeftWall_FireExtinguisher_Extinguisher",
+   "group": "Left wall",
+   "item": "Fire extinguisher",
+   "itemName": "WS_LeftWall_FireExtinguisher",
+   "part": "Extinguisher",
+   "itemPivot": [
+    -2.3395,
+    0.33,
+    -2.05
+   ],
+   "pivot": [
+    -2.32,
+    0.33,
+    -2.0475
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite",
+    "PaintRed",
+    "Rubber"
+   ],
+   "triangleCount": 452
+  },
+  {
+   "name": "WS_LeftWall_FireExtinguisher_Bracket",
+   "group": "Left wall",
+   "item": "Fire extinguisher",
+   "itemName": "WS_LeftWall_FireExtinguisher",
+   "part": "Bracket",
+   "itemPivot": [
+    -2.3395,
+    0.33,
+    -2.05
+   ],
+   "pivot": [
+    -2.355,
+    0.394,
+    -2.05
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 88
+  },
+  {
+   "name": "WS_RightWall_ShellStockRack_Frame",
+   "group": "Right wall",
+   "item": "Shell stock rack",
+   "itemName": "WS_RightWall_ShellStockRack",
+   "part": "Frame",
+   "itemPivot": [
+    2.1895,
+    0.0,
+    0.475
+   ],
+   "pivot": [
+    2.19,
+    0.0,
+    0.475
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 704
+  },
+  {
+   "name": "WS_RightWall_ShellStockRack_Shelf1",
+   "group": "Right wall",
+   "item": "Shell stock rack",
+   "itemName": "WS_RightWall_ShellStockRack",
+   "part": "Shelf 1",
+   "itemPivot": [
+    2.1895,
+    0.0,
+    0.475
+   ],
+   "pivot": [
+    2.19,
+    0.095,
+    0.475
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintOrange"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_RightWall_ShellStockRack_Shelf2",
+   "group": "Right wall",
+   "item": "Shell stock rack",
+   "itemName": "WS_RightWall_ShellStockRack",
+   "part": "Shelf 2",
+   "itemPivot": [
+    2.1895,
+    0.0,
+    0.475
+   ],
+   "pivot": [
+    2.19,
+    0.635,
+    0.475
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintOrange"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_RightWall_ShellStockRack_Shelf3",
+   "group": "Right wall",
+   "item": "Shell stock rack",
+   "itemName": "WS_RightWall_ShellStockRack",
+   "part": "Shelf 3",
+   "itemPivot": [
+    2.1895,
+    0.0,
+    0.475
+   ],
+   "pivot": [
+    2.19,
+    1.175,
+    0.475
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintOrange"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_RightWall_ShellStockRack_Shelf4",
+   "group": "Right wall",
+   "item": "Shell stock rack",
+   "itemName": "WS_RightWall_ShellStockRack",
+   "part": "Shelf 4",
+   "itemPivot": [
+    2.1895,
+    0.0,
+    0.475
+   ],
+   "pivot": [
+    2.19,
+    1.715,
+    0.475
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "PaintOrange"
+   ],
+   "triangleCount": 132
+  },
+  {
+   "name": "WS_RightWall_ShellStockRack_Label",
+   "group": "Right wall",
+   "item": "Shell stock rack",
+   "itemName": "WS_RightWall_ShellStockRack",
+   "part": "Label",
+   "itemPivot": [
+    2.1895,
+    0.0,
+    0.475
+   ],
+   "pivot": [
+    1.944,
+    1.7054,
+    0.475
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_RightWall_RackHelmetShell1",
+   "group": "Right wall",
+   "item": "Rack helmet shell 1",
+   "itemName": "WS_RightWall_RackHelmetShell1",
+   "part": "",
+   "itemPivot": [
+    2.19,
+    0.738,
+    0.0
+   ],
+   "pivot": [
+    2.19,
+    0.738,
+    0.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "ShellWhite"
+   ],
+   "triangleCount": 260
+  },
+  {
+   "name": "WS_RightWall_RackHelmetShell2",
+   "group": "Right wall",
+   "item": "Rack helmet shell 2",
+   "itemName": "WS_RightWall_RackHelmetShell2",
+   "part": "",
+   "itemPivot": [
+    2.19,
+    0.738,
+    0.34
+   ],
+   "pivot": [
+    2.19,
+    0.738,
+    0.34
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "ShellBlue"
+   ],
+   "triangleCount": 260
+  },
+  {
+   "name": "WS_RightWall_RackHelmetShell3",
+   "group": "Right wall",
+   "item": "Rack helmet shell 3",
+   "itemName": "WS_RightWall_RackHelmetShell3",
+   "part": "",
+   "itemPivot": [
+    2.19,
+    0.738,
+    0.68
+   ],
+   "pivot": [
+    2.19,
+    0.738,
+    0.68
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "ShellWhite"
+   ],
+   "triangleCount": 260
+  },
+  {
+   "name": "WS_RightWall_RackHelmetShell4",
+   "group": "Right wall",
+   "item": "Rack helmet shell 4",
+   "itemName": "WS_RightWall_RackHelmetShell4",
+   "part": "",
+   "itemPivot": [
+    2.19,
+    1.278,
+    0.05
+   ],
+   "pivot": [
+    2.19,
+    1.278,
+    0.05
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "ShellWhite"
+   ],
+   "triangleCount": 260
+  },
+  {
+   "name": "WS_RightWall_RackHelmetShell5",
+   "group": "Right wall",
+   "item": "Rack helmet shell 5",
+   "itemName": "WS_RightWall_RackHelmetShell5",
+   "part": "",
+   "itemPivot": [
+    2.19,
+    1.278,
+    0.42
+   ],
+   "pivot": [
+    2.19,
+    1.278,
+    0.42
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintOrange"
+   ],
+   "triangleCount": 260
+  },
+  {
+   "name": "WS_RightWall_RackHelmetShell6",
+   "group": "Right wall",
+   "item": "Rack helmet shell 6",
+   "itemName": "WS_RightWall_RackHelmetShell6",
+   "part": "",
+   "itemPivot": [
+    2.19,
+    1.278,
+    0.85
+   ],
+   "pivot": [
+    2.19,
+    1.278,
+    0.85
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "ShellBlue"
+   ],
+   "triangleCount": 260
+  },
+  {
+   "name": "WS_RightWall_RackCarton1",
+   "group": "Right wall",
+   "item": "Rack carton 1",
+   "itemName": "WS_RightWall_RackCarton1",
+   "part": "",
+   "itemPivot": [
+    2.21,
+    0.198,
+    0.1
+   ],
+   "pivot": [
+    2.21,
+    0.198,
+    0.1
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Cardboard"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_RackCarton2",
+   "group": "Right wall",
+   "item": "Rack carton 2",
+   "itemName": "WS_RightWall_RackCarton2",
+   "part": "",
+   "itemPivot": [
+    2.21,
+    0.198,
+    0.55
+   ],
+   "pivot": [
+    2.21,
+    0.198,
+    0.55
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Cardboard"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_RackCarton3",
+   "group": "Right wall",
+   "item": "Rack carton 3",
+   "itemName": "WS_RightWall_RackCarton3",
+   "part": "",
+   "itemPivot": [
+    2.21,
+    0.198,
+    0.98
+   ],
+   "pivot": [
+    2.21,
+    0.198,
+    0.98
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Cardboard"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_RackCarton4",
+   "group": "Right wall",
+   "item": "Rack carton 4",
+   "itemName": "WS_RightWall_RackCarton4",
+   "part": "",
+   "itemPivot": [
+    2.21,
+    1.818,
+    0.2
+   ],
+   "pivot": [
+    2.21,
+    1.818,
+    0.2
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Cardboard"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_RackCarton5",
+   "group": "Right wall",
+   "item": "Rack carton 5",
+   "itemName": "WS_RightWall_RackCarton5",
+   "part": "",
+   "itemPivot": [
+    2.21,
+    1.818,
+    0.65
+   ],
+   "pivot": [
+    2.21,
+    1.818,
+    0.65
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Cardboard"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_RackCarton6",
+   "group": "Right wall",
+   "item": "Rack carton 6",
+   "itemName": "WS_RightWall_RackCarton6",
+   "part": "",
+   "itemPivot": [
+    2.21,
+    0.738,
+    1.05
+   ],
+   "pivot": [
+    2.21,
+    0.738,
+    1.05
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Cardboard"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_SideBench_Top",
+   "group": "Right wall",
+   "item": "Side bench",
+   "itemName": "WS_RightWall_SideBench",
+   "part": "Top",
+   "itemPivot": [
+    2.12,
+    0.0,
+    1.93
+   ],
+   "pivot": [
+    2.12,
+    0.685,
+    1.93
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "Wood"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_SideBench_Legs",
+   "group": "Right wall",
+   "item": "Side bench",
+   "itemName": "WS_RightWall_SideBench",
+   "part": "Legs",
+   "itemPivot": [
+    2.12,
+    0.0,
+    1.93
+   ],
+   "pivot": [
+    2.12,
+    0.0,
+    1.93
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 176
+  },
+  {
+   "name": "WS_RightWall_SideBench_LowerShelf",
+   "group": "Right wall",
+   "item": "Side bench",
+   "itemName": "WS_RightWall_SideBench",
+   "part": "Lower shelf",
+   "itemPivot": [
+    2.12,
+    0.0,
+    1.93
+   ],
+   "pivot": [
+    2.12,
+    0.174,
+    1.93
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 12
+  },
+  {
+   "name": "WS_RightWall_SideBench_Apron",
+   "group": "Right wall",
+   "item": "Side bench",
+   "itemName": "WS_RightWall_SideBench",
+   "part": "Apron",
+   "itemPivot": [
+    2.12,
+    0.0,
+    1.93
+   ],
+   "pivot": [
+    2.12,
+    0.635,
+    1.93
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_BinQAHOLD_Bin",
+   "group": "Right wall",
+   "item": "Bin QA HOLD",
+   "itemName": "WS_RightWall_BinQAHOLD",
+   "part": "Bin",
+   "itemPivot": [
+    2.139,
+    0.715,
+    1.56
+   ],
+   "pivot": [
+    2.14,
+    0.715,
+    1.56
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintRed"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_RightWall_BinQAHOLD_Label",
+   "group": "Right wall",
+   "item": "Bin QA HOLD",
+   "itemName": "WS_RightWall_BinQAHOLD",
+   "part": "Label",
+   "itemPivot": [
+    2.139,
+    0.715,
+    1.56
+   ],
+   "pivot": [
+    1.958,
+    0.7511,
+    1.56
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_RightWall_BinPASSED_Bin",
+   "group": "Right wall",
+   "item": "Bin PASSED",
+   "itemName": "WS_RightWall_BinPASSED",
+   "part": "Bin",
+   "itemPivot": [
+    2.139,
+    0.715,
+    1.775
+   ],
+   "pivot": [
+    2.14,
+    0.715,
+    1.775
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_RightWall_BinPASSED_Label",
+   "group": "Right wall",
+   "item": "Bin PASSED",
+   "itemName": "WS_RightWall_BinPASSED",
+   "part": "Label",
+   "itemPivot": [
+    2.139,
+    0.715,
+    1.775
+   ],
+   "pivot": [
+    1.958,
+    0.7511,
+    1.775
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_RightWall_BinREWORK_Bin",
+   "group": "Right wall",
+   "item": "Bin REWORK",
+   "itemName": "WS_RightWall_BinREWORK",
+   "part": "Bin",
+   "itemPivot": [
+    2.139,
+    0.715,
+    1.99
+   ],
+   "pivot": [
+    2.14,
+    0.715,
+    1.99
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintOrange"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_RightWall_BinREWORK_Label",
+   "group": "Right wall",
+   "item": "Bin REWORK",
+   "itemName": "WS_RightWall_BinREWORK",
+   "part": "Label",
+   "itemPivot": [
+    2.139,
+    0.715,
+    1.99
+   ],
+   "pivot": [
+    1.958,
+    0.7511,
+    1.99
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_RightWall_BinINCOMING_Bin",
+   "group": "Right wall",
+   "item": "Bin INCOMING",
+   "itemName": "WS_RightWall_BinINCOMING",
+   "part": "Bin",
+   "itemPivot": [
+    2.139,
+    0.715,
+    2.205
+   ],
+   "pivot": [
+    2.14,
+    0.715,
+    2.205
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_RightWall_BinINCOMING_Label",
+   "group": "Right wall",
+   "item": "Bin INCOMING",
+   "itemName": "WS_RightWall_BinINCOMING",
+   "part": "Label",
+   "itemPivot": [
+    2.139,
+    0.715,
+    2.205
+   ],
+   "pivot": [
+    1.958,
+    0.7511,
+    2.205
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_RightWall_SideBenchHelmetShell",
+   "group": "Right wall",
+   "item": "Side bench helmet shell",
+   "itemName": "WS_RightWall_SideBenchHelmetShell",
+   "part": "",
+   "itemPivot": [
+    2.12,
+    0.186,
+    1.75
+   ],
+   "pivot": [
+    2.12,
+    0.186,
+    1.75
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "ShellWhite"
+   ],
+   "triangleCount": 260
+  },
+  {
+   "name": "WS_RightWall_ProcedureWhiteboard_Board",
+   "group": "Right wall",
+   "item": "Procedure whiteboard",
+   "itemName": "WS_RightWall_ProcedureWhiteboard",
+   "part": "Board",
+   "itemPivot": [
+    2.3965,
+    1.2055,
+    -1.25
+   ],
+   "pivot": [
+    2.413,
+    1.248,
+    -1.25
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_RightWall_ProcedureWhiteboard_Frame",
+   "group": "Right wall",
+   "item": "Procedure whiteboard",
+   "itemName": "WS_RightWall_ProcedureWhiteboard",
+   "part": "Frame",
+   "itemPivot": [
+    2.3965,
+    1.2055,
+    -1.25
+   ],
+   "pivot": [
+    2.428,
+    1.223,
+    -1.25
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_ProcedureWhiteboard_MarkerTray",
+   "group": "Right wall",
+   "item": "Procedure whiteboard",
+   "itemName": "WS_RightWall_ProcedureWhiteboard",
+   "part": "Marker tray",
+   "itemPivot": [
+    2.3965,
+    1.2055,
+    -1.25
+   ],
+   "pivot": [
+    2.39,
+    1.2055,
+    -1.25
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_RightWall_ProcedureWhiteboard_MarkerRed",
+   "group": "Right wall",
+   "item": "Procedure whiteboard",
+   "itemName": "WS_RightWall_ProcedureWhiteboard",
+   "part": "Marker red",
+   "itemPivot": [
+    2.3965,
+    1.2055,
+    -1.25
+   ],
+   "pivot": [
+    2.39,
+    1.222,
+    -1.35
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintRed"
+   ],
+   "triangleCount": 28
+  },
+  {
+   "name": "WS_RightWall_ProcedureWhiteboard_MarkerBlack",
+   "group": "Right wall",
+   "item": "Procedure whiteboard",
+   "itemName": "WS_RightWall_ProcedureWhiteboard",
+   "part": "Marker black",
+   "itemPivot": [
+    2.3965,
+    1.2055,
+    -1.25
+   ],
+   "pivot": [
+    2.39,
+    1.222,
+    -1.28
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "GlossBlack"
+   ],
+   "triangleCount": 28
+  },
+  {
+   "name": "WS_RightWall_ProcedureWhiteboard_MarkerBlue",
+   "group": "Right wall",
+   "item": "Procedure whiteboard",
+   "itemName": "WS_RightWall_ProcedureWhiteboard",
+   "part": "Marker blue",
+   "itemPivot": [
+    2.3965,
+    1.2055,
+    -1.25
+   ],
+   "pivot": [
+    2.39,
+    1.222,
+    -1.21
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "ShellBlue"
+   ],
+   "triangleCount": 28
+  },
+  {
+   "name": "WS_FrontWall_RollerDoor_Curtain",
+   "group": "Front wall",
+   "item": "Roller door",
+   "itemName": "WS_FrontWall_RollerDoor",
+   "part": "Curtain",
+   "itemPivot": [
+    -0.8,
+    0.0,
+    -2.28
+   ],
+   "pivot": [
+    -0.8,
+    0.0,
+    -2.4045
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Corrugated",
+    "PaintLight"
+   ],
+   "triangleCount": 1508
+  },
+  {
+   "name": "WS_FrontWall_RollerDoor_GuideRails",
+   "group": "Front wall",
+   "item": "Roller door",
+   "itemName": "WS_FrontWall_RollerDoor",
+   "part": "Guide rails",
+   "itemPivot": [
+    -0.8,
+    0.0,
+    -2.28
+   ],
+   "pivot": [
+    -0.8,
+    0.0,
+    -2.38
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 88
+  },
+  {
+   "name": "WS_FrontWall_RollerDoor_CoilBox",
+   "group": "Front wall",
+   "item": "Roller door",
+   "itemName": "WS_FrontWall_RollerDoor",
+   "part": "Coil box",
+   "itemPivot": [
+    -0.8,
+    0.0,
+    -2.28
+   ],
+   "pivot": [
+    -0.8,
+    2.56,
+    -2.28
+   ],
+   "castShadows": false,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_FrontWall_RollerDoor_BottomBar",
+   "group": "Front wall",
+   "item": "Roller door",
+   "itemName": "WS_FrontWall_RollerDoor",
+   "part": "Bottom bar",
+   "itemPivot": [
+    -0.8,
+    0.0,
+    -2.28
+   ],
+   "pivot": [
+    -0.8,
+    0.045,
+    -2.37
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_FrontWall_RollerDoor_LiftHandle",
+   "group": "Front wall",
+   "item": "Roller door",
+   "itemName": "WS_FrontWall_RollerDoor",
+   "part": "Lift handle",
+   "itemPivot": [
+    -0.8,
+    0.0,
+    -2.28
+   ],
+   "pivot": [
+    -0.3,
+    0.4075,
+    -2.36
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_FrontWall_DoorHazardBand",
+   "group": "Front wall",
+   "item": "Door hazard band",
+   "itemName": "WS_FrontWall_DoorHazardBand",
+   "part": "",
+   "itemPivot": [
+    -0.8,
+    0.0,
+    -2.24
+   ],
+   "pivot": [
+    -0.8,
+    0.0,
+    -2.24
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Hazard"
+   ],
+   "triangleCount": 12
+  },
+  {
+   "name": "WS_FrontWall_BollardLeft",
+   "group": "Front wall",
+   "item": "Bollard left",
+   "itemName": "WS_FrontWall_BollardLeft",
+   "part": "",
+   "itemPivot": [
+    -2.25,
+    0.0,
+    -2.22
+   ],
+   "pivot": [
+    -2.25,
+    0.0,
+    -2.22
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "GlossBlack",
+    "PaintYellow"
+   ],
+   "triangleCount": 276
+  },
+  {
+   "name": "WS_FrontWall_BollardRight",
+   "group": "Front wall",
+   "item": "Bollard right",
+   "itemName": "WS_FrontWall_BollardRight",
+   "part": "",
+   "itemPivot": [
+    0.65,
+    0.0,
+    -2.22
+   ],
+   "pivot": [
+    0.65,
+    0.0,
+    -2.22
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": true,
+   "lightmapScale": 1.0,
+   "materials": [
+    "GlossBlack",
+    "PaintYellow"
+   ],
+   "triangleCount": 276
+  },
+  {
+   "name": "WS_FrontWall_ExitDoor_Frame",
+   "group": "Front wall",
+   "item": "Exit door",
+   "itemName": "WS_FrontWall_ExitDoor",
+   "part": "Frame",
+   "itemPivot": [
+    1.55,
+    -0.01,
+    -2.385
+   ],
+   "pivot": [
+    1.55,
+    -0.01,
+    -2.41
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_FrontWall_ExitDoor_DoorLeaf",
+   "group": "Front wall",
+   "item": "Exit door",
+   "itemName": "WS_FrontWall_ExitDoor",
+   "part": "Door leaf",
+   "itemPivot": [
+    1.55,
+    -0.01,
+    -2.385
+   ],
+   "pivot": [
+    1.55,
+    0.01,
+    -2.37
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "GlossBlack",
+    "PaintLight"
+   ],
+   "triangleCount": 240
+  },
+  {
+   "name": "WS_FrontWall_ExitDoor_ExitSign",
+   "group": "Front wall",
+   "item": "Exit door",
+   "itemName": "WS_FrontWall_ExitDoor",
+   "part": "Exit sign",
+   "itemPivot": [
+    1.55,
+    -0.01,
+    -2.385
+   ],
+   "pivot": [
+    1.55,
+    2.21,
+    -2.3795
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintGraphite",
+    "SignsLit"
+   ],
+   "triangleCount": 46
+  },
+  {
+   "name": "WS_Workbench_InspectionBench_Top",
+   "group": "Workbench",
+   "item": "Inspection bench",
+   "itemName": "WS_Workbench_InspectionBench",
+   "part": "Top",
+   "itemPivot": [
+    0.0,
+    -0.0,
+    0.6
+   ],
+   "pivot": [
+    0.0,
+    0.79,
+    0.6
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "Wood"
+   ],
+   "triangleCount": 108
+  },
+  {
+   "name": "WS_Workbench_InspectionBench_Frame",
+   "group": "Workbench",
+   "item": "Inspection bench",
+   "itemName": "WS_Workbench_InspectionBench",
+   "part": "Frame",
+   "itemPivot": [
+    0.0,
+    -0.0,
+    0.6
+   ],
+   "pivot": [
+    0.0,
+    -0.0,
+    0.6
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "PaintGraphite",
+    "Rubber"
+   ],
+   "triangleCount": 740
+  },
+  {
+   "name": "WS_Workbench_InspectionBench_LowerShelf",
+   "group": "Workbench",
+   "item": "Inspection bench",
+   "itemName": "WS_Workbench_InspectionBench",
+   "part": "Lower shelf",
+   "itemPivot": [
+    0.0,
+    -0.0,
+    0.6
+   ],
+   "pivot": [
+    0.0,
+    0.19,
+    0.6
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "Brushed"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Workbench_InspectionBench_DrawerUnit",
+   "group": "Workbench",
+   "item": "Inspection bench",
+   "itemName": "WS_Workbench_InspectionBench",
+   "part": "Drawer unit",
+   "itemPivot": [
+    0.0,
+    -0.0,
+    0.6
+   ],
+   "pivot": [
+    0.42,
+    0.57,
+    0.59
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.5,
+   "materials": [
+    "PaintGraphite",
+    "PaintLight",
+    "PaintOrange"
+   ],
+   "triangleCount": 220
+  },
+  {
+   "name": "WS_Workbench_StationMatA1",
+   "group": "Workbench",
+   "item": "Station mat A1",
+   "itemName": "WS_Workbench_StationMatA1",
+   "part": "",
+   "itemPivot": [
+    -0.45,
+    0.85,
+    0.6
+   ],
+   "pivot": [
+    -0.45,
+    0.85,
+    0.6
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintLight",
+    "Rubber"
+   ],
+   "triangleCount": 92
+  },
+  {
+   "name": "WS_Workbench_StationMatA2",
+   "group": "Workbench",
+   "item": "Station mat A2",
+   "itemName": "WS_Workbench_StationMatA2",
+   "part": "",
+   "itemPivot": [
+    0.45,
+    0.85,
+    0.6
+   ],
+   "pivot": [
+    0.45,
+    0.85,
+    0.6
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow",
+    "Rubber"
+   ],
+   "triangleCount": 92
+  },
+  {
+   "name": "WS_Workbench_BenchShelfCarton",
+   "group": "Workbench",
+   "item": "Bench shelf carton",
+   "itemName": "WS_Workbench_BenchShelfCarton",
+   "part": "",
+   "itemPivot": [
+    -0.4,
+    0.21,
+    0.62
+   ],
+   "pivot": [
+    -0.4,
+    0.21,
+    0.62
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Cardboard"
+   ],
+   "triangleCount": 44
+  },
+  {
+   "name": "WS_Workbench_ScannerCase",
+   "group": "Workbench",
+   "item": "Scanner case",
+   "itemName": "WS_Workbench_ScannerCase",
+   "part": "",
+   "itemPivot": [
+    0.3,
+    0.21,
+    0.62
+   ],
+   "pivot": [
+    0.3,
+    0.21,
+    0.62
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "GlossBlack",
+    "PaintOrange"
+   ],
+   "triangleCount": 120
+  },
+  {
+   "name": "WS_Floor_AntiFatigueMat",
+   "group": "Floor",
+   "item": "Anti-fatigue mat",
+   "itemName": "WS_Floor_AntiFatigueMat",
+   "part": "",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow",
+    "Rubber"
+   ],
    "triangleCount": 196
+  },
+  {
+   "name": "WS_Floor_InspectionZoneLines",
+   "group": "Floor",
+   "item": "Inspection zone lines",
+   "itemName": "WS_Floor_InspectionZoneLines",
+   "part": "",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow"
+   ],
+   "triangleCount": 48
+  },
+  {
+   "name": "WS_Floor_InspectionZoneStencil",
+   "group": "Floor",
+   "item": "Inspection zone stencil",
+   "itemName": "WS_Floor_InspectionZoneStencil",
+   "part": "",
+   "itemPivot": [
+    0.0,
+    0.0028,
+    -1.05
+   ],
+   "pivot": [
+    0.0,
+    0.0028,
+    -1.05
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Signs"
+   ],
+   "triangleCount": 2
+  },
+  {
+   "name": "WS_Floor_WalkwayLines",
+   "group": "Floor",
+   "item": "Walkway lines",
+   "itemName": "WS_Floor_WalkwayLines",
+   "part": "",
+   "itemPivot": [
+    0.0,
+    0.0,
+    -0.6
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -0.6
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "PaintYellow"
+   ],
+   "triangleCount": 24
+  },
+  {
+   "name": "WS_Floor_FloorDrain",
+   "group": "Floor",
+   "item": "Floor drain",
+   "itemName": "WS_Floor_FloorDrain",
+   "part": "",
+   "itemPivot": [
+    1.0,
+    0.0,
+    -1.55
+   ],
+   "pivot": [
+    1.0,
+    0.0,
+    -1.55
+   ],
+   "castShadows": true,
+   "detail": false,
+   "collider": false,
+   "lightmapScale": 1.0,
+   "materials": [
+    "Brushed",
+    "GlossBlack"
+   ],
+   "triangleCount": 120
   }
  ],
  "materials": [
@@ -242,5 +4426,5 @@
   "SignsLit",
   "Wood"
  ],
- "totalTriangles": 18724
+ "totalTriangles": 18770
 }

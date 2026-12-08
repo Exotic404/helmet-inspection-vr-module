@@ -1,16 +1,16 @@
 PASS  Missing scripts: 0
 PASS  Active workshop art is grouped under the existing environment
 PASS  Retired Metrology Studio presentation is not visible
-PASS  New room art contains no gameplay colliders or behavior scripts
+PASS  Room art has only 11 static prop BoxColliders and no behavior scripts
 PASS  Existing scanner interaction component is present
 PASS  New Blender scanner is parented beneath the existing scanner
 PASS  New scanner art contains no replacement colliders or gameplay scripts
-PASS  Environment mesh triangles: 18,796 / 25,000
+PASS  Environment mesh triangles: 18,770 / 25,000
 PASS  Scanner mesh triangles: 4,500 / 6,000
 PASS  Both visual hierarchies use imported Blender meshes
-PASS  Active enabled renderers: 101 / 150
+PASS  Active enabled renderers: 234 / 260
 PASS  Lights: 5 active, 6 total / 6
-PASS  Gameplay collider count: 43 / 43
+PASS  Gameplay collider count: 43 / 43 (+11 prop colliders)
 PASS  Active renderers have materials and shaders
 PASS  Live scanner proximity feedback targets the active laser emitter (LED rings + projector)
 PASS  Authored beam origin remains assigned
@@ -31,7 +31,7 @@ PASS  Both original helmet meshes share the new red material
 PASS  Red lacquer PNG decodes correctly
 PASS  Saved lacquer color is red: mean RGB (0.640, 0.038, 0.024)
 PASS  Workshop lighting is baked: 2 lightmap(s)
-PASS  All 31 workshop meshes carry baked lightmaps
+PASS  All 174 workshop meshes carry baked lightmaps
 PASS  2 box-projected reflection probe(s) are baked
 PASS  Baked light probes for moving items: 486
 PASS  Ambient reflections use the baked workshop probe

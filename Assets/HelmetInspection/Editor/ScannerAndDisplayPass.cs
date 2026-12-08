@@ -385,6 +385,8 @@ namespace HelmetInspection.Editor
             Directory.CreateDirectory(ReviewRoot);
             Capture("BackWall", new Vector3(.15f, 1.72f, -.55f), new Vector3(.15f, 1.98f, 2.4f), 60f);
             Capture("Displays_Left", new Vector3(-.75f, 1.62f, .9f), new Vector3(-1.0f, 1.6f, 2.4f), 55f);
+            Capture("Clock", new Vector3(-1.35f, 2.3f, 1.55f), new Vector3(-1.45f, 2.42f, 2.4f), 32f);
+            Capture("LeftWall_ToolChest", new Vector3(-.4f, 1.55f, -.6f), new Vector3(-2.3f, .9f, .75f), 62f);
 
             var scanner = Object.FindFirstObjectByType<InspectionScanner>(FindObjectsInactive.Include);
             var so = new SerializedObject(scanner);
@@ -449,4 +451,3 @@ namespace HelmetInspection.Editor
         }
     }
 }
-
