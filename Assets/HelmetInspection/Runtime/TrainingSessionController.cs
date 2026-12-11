@@ -36,6 +36,7 @@ namespace HelmetInspection
 
         void Awake()
         {
+            DeskScreenLayout.Apply();
             // Recover automatically from manually duplicated/repositioned hotspot objects.
             // The saved list is still maintained by the authoring synchronizer, but using
             // the live scene set here prevents an omitted list entry from becoming an
