@@ -42,6 +42,10 @@ namespace HelmetInspection.Editor
             EditorUserBuildSettings.buildAppBundle = appBundle;
             var scenes = Array.FindAll(EditorBuildSettings.scenes, scene => scene.enabled);
             var paths = Array.ConvertAll(scenes, scene => scene.path);
+            if (paths.Length != 2 || paths[0] != "Assets/LearningProgress/QuestPairing.unity" ||
+                paths[1] != "Assets/HelmetInspection/Scenes/HelmetDefectInspection.unity" ||
+                AssetDatabase.LoadAssetAtPath<SceneAsset>(paths[0]) == null)
+                throw new InvalidOperationException("Quest pairing must be the first enabled build scene before the VR-A1 lesson.");
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = paths,

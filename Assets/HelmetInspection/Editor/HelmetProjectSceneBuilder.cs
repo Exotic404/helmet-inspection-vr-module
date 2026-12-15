@@ -100,7 +100,10 @@ namespace HelmetInspection.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath))
                 throw new InvalidOperationException($"Failed to save scene {ScenePath}.");
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            EditorBuildSettings.scenes = new[] {
+                new EditorBuildSettingsScene("Assets/LearningProgress/QuestPairing.unity", true),
+                new EditorBuildSettingsScene(ScenePath, true)
+            };
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
             CreatePreviewScreenshot(scene);
         }

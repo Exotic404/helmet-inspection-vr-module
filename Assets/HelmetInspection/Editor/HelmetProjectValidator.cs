@@ -35,6 +35,7 @@ namespace HelmetInspection.Editor
     {
         const string Root = "Assets/HelmetInspection";
         const string ScenePath = Root + "/Scenes/HelmetDefectInspection.unity";
+        const string PairingScenePath = "Assets/LearningProgress/QuestPairing.unity";
         const string A1Source = Root + "/Models/Source/A1_helmet.glb";
         const string A2Source = Root + "/Models/Source/A2_defective_scan.glb";
         const string A1MeshPath = Root + "/Models/Generated/A1_helmet.asset";
@@ -90,8 +91,9 @@ namespace HelmetInspection.Editor
             }
 
             ValidatePlayerSettings(passed, failed);
-            Check(EditorBuildSettings.scenes.Length == 1 && EditorBuildSettings.scenes[0].enabled &&
-                  EditorBuildSettings.scenes[0].path == ScenePath, "The training scene is the only enabled build scene.");
+            Check(EditorBuildSettings.scenes.Length == 2 && EditorBuildSettings.scenes[0].enabled &&
+                  EditorBuildSettings.scenes[0].path == PairingScenePath && EditorBuildSettings.scenes[1].enabled &&
+                  EditorBuildSettings.scenes[1].path == ScenePath, "Pairing scene launches before the training scene.");
 
             WriteReport(passed, failed, defects);
             foreach (var item in passed)

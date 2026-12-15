@@ -45,7 +45,13 @@ The project is configured for Android ARM64, IL2CPP, OpenGLES3, OpenXR, Meta Que
 
 ## Saved learning progress
 
-The lesson autosaves and resumes local progress. Reset starts a separate attempt. Until middleware sign-in is integrated, all users of this app installation share the `local-preview` test profile. No Moodle connection is enabled. See [the integration contract](Docs/LearningProgress/INTEGRATION.md) for per-student identity, progress percentages, checkpoint APIs, offline limitations and validation. Build/install through the existing module menu.
+The lesson autosaves and resumes local progress. Reset starts a separate attempt. Without a bridge pairing, users of this app installation share the `local-preview` test profile. The VR-A1 bridge source now includes a Quest pairing scene and network/outbox client, but the scene's **Bridge Origin is empty**, so it cannot pair until the bridge is deployed and the scene is configured. See [the integration contract](Docs/LearningProgress/INTEGRATION.md) for per-student identity, progress percentages, checkpoint APIs, offline limitations and validation.
+
+### VR-A1 bridge handoff
+
+The Android build now starts with `Assets/LearningProgress/QuestPairing.unity` before the authored helmet lesson. In Unity, select its root **Quest Pairing - VR-A1** object and set **Bridge Origin** to the deployed bridge's trusted HTTPS origin (no path or token); never put Moodle credentials in the APK. The learner opens the Moodle External Tool, enters its eight-character code using the headset controller, and the app restores the scoped checkpoint before loading the lesson. Press **left Y** in the lesson for session controls and sign-out; the offline outbox keeps unsent progress.
+
+Run `Upraise.Learning.Editor.BridgeLearningValidation.Run` and `Helmet Inspection > Validate Quest Module` before the usual APK build. Lamija must verify XR text placement, pointer hit targets, pairing, restart/resume, offline/retry and shared-headset sign-out on a real Quest. A build or local preview is not proof of Moodle integration; the bridge still needs its HTTPS host, Moodle LTI registration and approved score mapping. Do not ship a lesson-first APK for enrolled learners.
 
 
 ## Focused learning practice
