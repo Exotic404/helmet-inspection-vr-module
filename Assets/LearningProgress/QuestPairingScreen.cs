@@ -19,7 +19,8 @@ namespace Upraise.Learning
         string bridgeOrigin = "";
         public const string ModuleId = "VR-A1";
         public const string LessonScene = "Assets/HelmetInspection/Scenes/HelmetDefectInspection.unity";
-        const string Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        // Same 32 characters the bridge issues: no look-alikes (0/O, 1/I).
+        const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         readonly List<Button> entryButtons = new List<Button>();
         readonly Text[] slots = new Text[8];
         BridgeLearningClient client;
@@ -119,7 +120,7 @@ namespace Upraise.Learning
             {
                 char character = Alphabet[i];
                 var button = PairingUi.Button(panel.transform, character.ToString(),
-                    new Vector2((i % 9 - 4) * 135, 54 - (i / 9) * 108), new Vector2(119, 92),
+                    new Vector2((i % 8 - 3.5f) * 135, 54 - (i / 8) * 108), new Vector2(119, 92),
                     () => EnterCharacter(character), false);
                 entryButtons.Add(button);
             }
@@ -208,16 +209,16 @@ namespace Upraise.Learning
                 ClearCode();
                 DeleteCharacter();
                 UnityEngine.Assertions.Assert.AreEqual("", code);
-                foreach (char character in "ab12!éCD34Z") EnterCharacter(character);
-                UnityEngine.Assertions.Assert.AreEqual("AB12CD34", code);
+                foreach (char character in "ab2O1I3!éCD45Z") EnterCharacter(character);
+                UnityEngine.Assertions.Assert.AreEqual("AB23CD45", code);
                 DeleteCharacter();
                 EnterCharacter('z');
-                UnityEngine.Assertions.Assert.AreEqual("AB12CD3Z", code);
+                UnityEngine.Assertions.Assert.AreEqual("AB23CD4Z", code);
                 busy = true;
                 ClearCode();
                 DeleteCharacter();
                 EnterCharacter('X');
-                UnityEngine.Assertions.Assert.AreEqual("AB12CD3Z", code);
+                UnityEngine.Assertions.Assert.AreEqual("AB23CD4Z", code);
                 Debug.Log("Virtual code checks passed: normalization, invalid characters, length, editing and busy guard.");
             }
             finally { code = previousCode; busy = previousBusy; Refresh(); }

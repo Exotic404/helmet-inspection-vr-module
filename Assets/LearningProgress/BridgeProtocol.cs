@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -42,7 +43,8 @@ namespace Upraise.Learning
             if (pairing == null || pairing.moduleId != module || string.IsNullOrWhiteSpace(pairing.learnerId) ||
                 string.IsNullOrWhiteSpace(pairing.activityId) || string.IsNullOrWhiteSpace(pairing.sessionToken) ||
                 pairing.sessionToken.IndexOfAny(new[] { '\r', '\n' }) >= 0 ||
-                !DateTimeOffset.TryParse(pairing.expiresAtUtc, out var expiry) || expiry <= DateTimeOffset.UtcNow)
+                !DateTimeOffset.TryParse(pairing.expiresAtUtc, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var expiry) ||
+                expiry <= DateTimeOffset.UtcNow)
                 throw new InvalidDataException("Bridge returned an invalid or expired session.");
             return expiry;
         }
@@ -88,17 +90,35 @@ namespace Upraise.Learning
             else Data.pending.Add(copy);
             Save();
         }
-        internal void Reconcile(LearningRecord remote)
+        // The bridge copy is authoritative. Queued progress that conflicts with it (another headset moved
+        // the learner to a different attempt, or already stored newer revisions of this one) is set aside in
+        // BridgeOutbox/Quarantine and the queue continues from the bridge state, so a conflict can never block
+        // this headset for good. Returns how many queued checkpoints were set aside.
+        internal int Reconcile(LearningRecord remote)
         {
             string current = remote?.attemptId;
-            if (Data.pending.Count > 0 && Data.pending[0].attemptId != current && Data.acknowledgedAttempt != current)
-                throw new InvalidOperationException("Another headset changed the attempt. Resolve the queued progress before starting.");
+            bool otherAttempt = Data.pending.Count > 0 && Data.pending[0].attemptId != current && Data.acknowledgedAttempt != current;
             // A crash after server commit but before local acknowledgement is safe to resend idempotently.
-            if (remote != null && Data.pending.Count > 0 && Data.pending[0].attemptId == current &&
-                Data.pending[0].revision < remote.revision)
-                throw new InvalidOperationException("The server has newer progress than this outbox. Explicit reconciliation is required.");
+            bool olderRevision = remote != null && Data.pending.Count > 0 && Data.pending[0].attemptId == current &&
+                Data.pending[0].revision < remote.revision;
+            int setAside = otherAttempt || olderRevision ? Quarantine() : 0;
             Data.acknowledgedAttempt = current;
             Save();
+            return setAside;
+        }
+        // Moves every queued checkpoint to BridgeOutbox/Quarantine/<scope>-<utc>.json (kept on the headset).
+        internal int Quarantine()
+        {
+            int count = Data.pending.Count;
+            if (count == 0) return 0;
+            string folder = Path.Combine(Path.GetDirectoryName(path), "Quarantine");
+            Directory.CreateDirectory(folder);
+            string target = Path.Combine(folder, Path.GetFileNameWithoutExtension(path) + "-" +
+                DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffZ", CultureInfo.InvariantCulture) + ".json");
+            File.WriteAllText(target, JsonUtility.ToJson(Data));
+            Data.pending.Clear();
+            Save();
+            return count;
         }
         internal void Acknowledge(LearningRecord sent)
         {

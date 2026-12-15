@@ -25,6 +25,11 @@ namespace Upraise.Learning
         int generation;
         bool pairingInProgress, loadingLesson, lessonLoaded, sending, ending;
         float retryAt, retryDelay = 5;
+        // Pressing the Meta button, taking the headset off or meeting the boundary pauses / unfocuses the app.
+        // The session survives that; only a long break on a possibly shared headset ends it.
+        const double IdleSignOutMinutes = 20;
+        DateTime? pausedAtUtc;
+        int setAside;
         readonly HashSet<UnityWebRequest> requests = new HashSet<UnityWebRequest>();
         static BridgeLearningClient instance;
 
@@ -67,26 +72,38 @@ namespace Upraise.Learning
                 expires = BridgeProtocol.ValidatePairing(result, moduleId);
                 pairing = result;
                 outbox = new BridgeOutbox(LearningStore.Root, origin, pairing);
+                // The bridge copy is authoritative: anything that conflicts with it is set aside on this
+                // headset (never deleted, never blocking) and the lesson continues from the bridge state.
+                setAside = 0;
                 var remote = await GetCheckpoint(operation);
-                outbox.Reconcile(remote);
-                await Drain(operation);
+                setAside += outbox.Reconcile(remote);
+                await DrainResolvingConflicts(operation);
                 remote = await GetCheckpoint(operation);
+                bool replaceLocal = false;
                 var local = LearningStore.Load(moduleId, pairing.learnerId, pairing.activityId);
                 if (local != null)
                 {
                     if (!BridgeProtocol.Owns(pairing, local)) throw new InvalidDataException("Local checkpoint content does not match the paired activity.");
                     if (remote != null && local.attemptId != remote.attemptId)
-                        throw new InvalidOperationException("Local and remote attempts differ. Resolve progress before launching the lesson.");
-                    if (remote == null || local.revision > remote.revision)
+                    {
+                        // Another headset moved this learner to a different attempt. The local attempt stays in
+                        // LearningProgress/attempts; the lesson resumes the bridge attempt.
+                        replaceLocal = true;
+                        setAside++;
+                    }
+                    else if (remote == null || local.revision > remote.revision)
                     {
                         outbox.Enqueue(local);
-                        await Drain(operation);
+                        await DrainResolvingConflicts(operation);
                         remote = await GetCheckpoint(operation);
+                        replaceLocal = remote != null && (remote.attemptId != local.attemptId || remote.revision < local.revision);
                     }
+                    else if (local.revision == remote.revision && JsonUtility.ToJson(local) != JsonUtility.ToJson(remote))
+                        replaceLocal = true;
                 }
                 EnsureActive(operation);
                 LearningSession.ConfigureIdentity(pairing.learnerId, pairing.activityId);
-                if (remote != null) LearningSession.ImportCheckpoint(remote);
+                if (remote != null) LearningSession.ImportCheckpoint(remote, replaceLocal);
                 SetStatus("Loading lesson...");
                 lessonScene = lessonScenePath;
                 loadingLesson = true;
@@ -96,7 +113,10 @@ namespace Upraise.Learning
                 loadingLesson = false;
                 lessonLoaded = true;
                 EnsureActive(operation);
-                SetStatus("Connected. Progress is saved locally and queued for delivery.");
+                pausedAtUtc = null;
+                SetStatus(setAside > 0
+                    ? "Connected. Newer progress from another headset was loaded; this headset's older copy was kept on the device."
+                    : "Connected. Progress is saved locally and queued for delivery.");
             }
             catch
             {
@@ -105,6 +125,13 @@ namespace Upraise.Learning
                 throw;
             }
             finally { pairingInProgress = false; }
+        }
+        // A 409 means the bridge already holds a different history for this learner: set the queue aside and
+        // carry on from the bridge state instead of stopping.
+        async Task DrainResolvingConflicts(int operation)
+        {
+            try { await Drain(operation); }
+            catch (HttpFailure error) when (error.Code == 409) { setAside += outbox.Quarantine(); }
         }
         async Task<LearningRecord> GetCheckpoint(int operation)
         {
@@ -136,8 +163,15 @@ namespace Upraise.Learning
             sending = true;
             try { await Drain(generation); retryDelay = 5; SetStatus("Progress stored by bridge."); }
             catch (OperationCanceledException) { }
-            catch (HttpFailure error) when (error.Code == 401 || error.Code == 403 || error.Code == 409)
-            { SetStatus(error.Code == 409 ? "Progress conflict. Pair again only after resolving queued progress." : "Session rejected. Pair again."); EndAfterFailure(); }
+            catch (HttpFailure error) when (error.Code == 409)
+            {
+                // Set aside here, so the next pairing starts clean from the bridge state.
+                outbox?.Quarantine();
+                SetStatus("This learner's progress was changed on another headset. Pair again to continue from it.");
+                EndAfterFailure();
+            }
+            catch (HttpFailure error) when (error.Code == 401 || error.Code == 403)
+            { SetStatus("Session ended (signed in on another headset or expired). Pair again."); EndAfterFailure(); }
             catch (Exception) { SetStatus("Delivery unavailable. Progress remains queued on this headset."); retryAt = Time.unscaledTime + retryDelay; retryDelay = Math.Min(60, retryDelay * 2); }
             finally { sending = false; }
         }
@@ -239,10 +273,27 @@ namespace Upraise.Learning
         }
         async void EndAfterFailure()
         { try { await SignOutAsync(); } catch (Exception) { SetStatus("Session ended, but return to launch failed. Restart the application before pairing."); } }
+        // Pause (headset off, sleep) and focus loss (Meta menu, boundary) keep the session: the queue resumes
+        // afterwards. Only a break longer than IdleSignOutMinutes signs out, for shared headsets.
         void OnApplicationPause(bool paused)
-        { if (paused && (pairing != null || pairingInProgress)) { SetStatus("Headset suspended. Pair again to continue."); EndAfterFailure(); } }
+        {
+            if (paused) { if (pausedAtUtc == null) pausedAtUtc = DateTime.UtcNow; return; }
+            ResumeAfterBreak();
+        }
         void OnApplicationFocus(bool focused)
-        { if (!focused && (pairing != null || pairingInProgress)) { SetStatus("Headset focus lost. Pair again to continue."); EndAfterFailure(); } }
+        {
+            if (!focused) { if (pausedAtUtc == null) pausedAtUtc = DateTime.UtcNow; return; }
+            ResumeAfterBreak();
+        }
+        void ResumeAfterBreak()
+        {
+            var since = pausedAtUtc;
+            pausedAtUtc = null;
+            if (since == null || pairing == null || ending) return;
+            if ((DateTime.UtcNow - since.Value).TotalMinutes >= IdleSignOutMinutes)
+            { SetStatus("Signed out after a long break. Pair again to continue."); EndAfterFailure(); return; }
+            retryAt = 0; retryDelay = 5;   // deliver anything queued during the break straight away
+        }
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         { if (pairing == null && scene.path == lessonScene) HideLesson(); }
         void HideLesson()

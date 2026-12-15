@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -104,12 +105,13 @@ namespace Upraise.Learning
         }
 
         // Call before loading the lesson scene, after middleware authenticates the learner.
-        public static void ImportCheckpoint(LearningRecord incoming)
+        // replaceLocal: the bridge copy wins over a conflicting local one (the local attempt stays in attempts/).
+        public static void ImportCheckpoint(LearningRecord incoming, bool replaceLocal = false)
         {
             if (current != null) throw new InvalidOperationException("Import before loading the lesson scene.");
             if (!LearningStore.Valid(incoming) || incoming.learnerId != LearnerId || incoming.activityId != ActivityId)
                 throw new ArgumentException("Checkpoint identity or schema mismatch.");
-            var local = LearningStore.Load(incoming.moduleId, LearnerId, ActivityId);
+            var local = replaceLocal ? null : LearningStore.Load(incoming.moduleId, LearnerId, ActivityId);
             if (local != null && (local.attemptId != incoming.attemptId || local.revision > incoming.revision))
                 throw new InvalidOperationException("Local progress conflicts with remote state. Resolve the attempt/revision before import.");
             if(local!=null && local.revision==incoming.revision && JsonUtility.ToJson(local)!=JsonUtility.ToJson(incoming))
@@ -192,7 +194,7 @@ namespace Upraise.Learning
             Array.IndexOf(new[]{"VR-A1","VR-A2","VR-A3","VR-B1","VR-B2","VR-B3"},r.moduleId)>=0 && !string.IsNullOrEmpty(r.contentVersion) &&
             !string.IsNullOrEmpty(r.learnerId) && !string.IsNullOrEmpty(r.activityId) &&
             Guid.TryParseExact(r.attemptId, "N", out _) && r.revision >= 0 && !string.IsNullOrEmpty(r.checkpointJson) &&
-            DateTimeOffset.TryParse(r.savedAtUtc,out _) &&
+            DateTimeOffset.TryParse(r.savedAtUtc,CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal,out _) &&
             Array.IndexOf(new[]{"not_started","in_progress","completed"},r.completionStatus)>=0 &&
             Array.IndexOf(new[]{"unknown","passed","failed"},r.successStatus)>=0 &&
             Array.IndexOf(new[]{"active","suspended","completed","abandoned"},r.sessionState)>=0 &&

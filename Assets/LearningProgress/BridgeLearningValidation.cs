@@ -17,7 +17,17 @@ namespace Upraise.Learning.Editor
                 var origin = BridgeProtocol.Endpoint("https://bridge.example:8443/");
                 foreach (var address in new[] { "http://bridge.example", "https://user@bridge.example", "https://bridge.example/path", "https://bridge.example/?token=x", "https://bridge.example/#x" })
                     Reject(() => BridgeProtocol.Endpoint(address), "Unsafe bridge origin accepted.");
-                BridgeProtocol.ValidateCode("AB12CD34");
+                BridgeProtocol.ValidateCode("AB23CD45");
+                // expiry is read the same way whatever the headset's language and region
+                var savedCulture = System.Globalization.CultureInfo.CurrentCulture;
+                try
+                {
+                    System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("ar-SA");
+                    BridgeProtocol.ValidatePairing(new BridgePairing { learnerId = "l", activityId = "a", moduleId = "VR-A1",
+                        sessionToken = "t", expiresAtUtc = DateTimeOffset.UtcNow.AddMinutes(5).ToString("yyyy-MM-ddTHH:mm:ss.ffffffZ",
+                        System.Globalization.CultureInfo.InvariantCulture) }, "VR-A1");
+                }
+                finally { System.Globalization.CultureInfo.CurrentCulture = savedCulture; }
                 BridgeProtocol.ValidateCode("ab12cd34");
                 foreach (var code in new[] { null, "", "AB12", "AB12CD345", "AB12-CD3", "AB12CD3\n", "ÅB12CD34" })
                     Reject(() => BridgeProtocol.ValidateCode(code), "Invalid code accepted.");
@@ -48,9 +58,7 @@ namespace Upraise.Learning.Editor
                 queue = new BridgeOutbox(root, origin, pairing);
                 Require(queue.Data.pending.Count == 2 && queue.Data.pending[0].attemptId == first.attemptId && queue.Data.pending[1].attemptId == second.attemptId,
                     "Restart lost the ordered attempt transition.");
-                queue.Reconcile(first);
-                Reject(() => queue.Reconcile(Record(pairing, Guid.NewGuid().ToString("N"), 1)), "Concurrent remote attempt was silently replaced.");
-                Reject(() => queue.Reconcile(Record(pairing, first.attemptId, 3)), "Newer remote revision was silently replaced.");
+                Require(queue.Reconcile(first) == 0 && queue.Data.pending.Count == 2, "Consistent queue was set aside.");
                 queue.Acknowledge(newer);
                 Require(queue.Data.acknowledgedAttempt == first.attemptId && queue.Data.pending[0].attemptId == second.attemptId, "New attempt lost its predecessor.");
                 queue.Acknowledge(second);
@@ -65,6 +73,23 @@ namespace Upraise.Learning.Editor
                 pairing.contentVersion = "different-content";
                 Require(!BridgeProtocol.Owns(pairing, first), "Pinned content version was ignored.");
                 pairing.contentVersion = null;
+                // Conflicts never block the headset: the bridge copy wins and the queued copy is kept aside.
+                var conflicted = new BridgeOutbox(root, new Uri("https://conflict.example"), pairing);
+                conflicted.Reconcile(null);
+                conflicted.Enqueue(Record(pairing, Guid.NewGuid().ToString("N"), 1));
+                var otherHeadset = Record(pairing, Guid.NewGuid().ToString("N"), 4);
+                Require(conflicted.Reconcile(otherHeadset) == 1 && conflicted.Data.pending.Count == 0 &&
+                        conflicted.Data.acknowledgedAttempt == otherHeadset.attemptId, "Concurrent remote attempt did not win cleanly.");
+                conflicted.Enqueue(Record(pairing, otherHeadset.attemptId, 2));
+                Require(conflicted.Reconcile(Record(pairing, otherHeadset.attemptId, 5)) == 1 && conflicted.Data.pending.Count == 0,
+                    "Newer remote revision did not win cleanly.");
+                conflicted.Enqueue(Record(pairing, otherHeadset.attemptId, 6));
+                Require(conflicted.Quarantine() == 1 && new BridgeOutbox(root, new Uri("https://conflict.example"), pairing).Data.pending.Count == 0,
+                    "Rejected queue was not set aside durably.");
+                var quarantine = Directory.GetFiles(Path.Combine(root, "BridgeOutbox", "Quarantine"), "*.json");
+                Require(quarantine.Length >= 1, "Set-aside progress was not kept on the headset.");
+                foreach (var file in quarantine)
+                    Require(!File.ReadAllText(file).Contains(pairing.sessionToken), "Credential persisted in quarantine.");
                 foreach (var file in Directory.GetFiles(Path.Combine(root, "BridgeOutbox"), "*.json"))
                     Require(!File.ReadAllText(file).Contains(pairing.sessionToken), "Credential persisted in outbox.");
                 var files = Directory.GetFiles(Path.Combine(root, "BridgeOutbox"), "*.json");
