@@ -48,6 +48,19 @@ namespace Upraise.Learning
                 throw new InvalidDataException("Bridge returned an invalid or expired session.");
             return expiry;
         }
+        [Serializable] sealed class CheckpointResponse { public LearningRecord record; }
+
+        // GET /api/checkpoint answers {"record":null} for a learner with no saved progress yet. Unity's JsonUtility
+        // never leaves a nested class null: it would return an empty LearningRecord, which then fails validation
+        // ("Server checkpoint does not belong to this session"). Read the null explicitly instead.
+        internal static LearningRecord ParseCheckpointResponse(string json)
+        {
+            if (json == null) throw new InvalidDataException("Missing checkpoint response.");
+            if (System.Text.RegularExpressions.Regex.IsMatch(json, @"^\s*\{\s*""record""\s*:\s*null\s*\}\s*$")) return null;
+            var response = JsonUtility.FromJson<CheckpointResponse>(json);
+            if (response == null || response.record == null) throw new InvalidDataException("Missing checkpoint response.");
+            return response.record;
+        }
         internal static bool Owns(BridgePairing pairing, LearningRecord record) => record != null &&
             record.learnerId == pairing.learnerId && record.activityId == pairing.activityId && record.moduleId == pairing.moduleId &&
             (string.IsNullOrEmpty(pairing.contentVersion) || record.contentVersion == pairing.contentVersion);

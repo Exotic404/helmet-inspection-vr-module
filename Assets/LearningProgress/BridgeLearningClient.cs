@@ -34,7 +34,6 @@ namespace Upraise.Learning
         static BridgeLearningClient instance;
 
         [Serializable] sealed class PairRequest { public string code, moduleId; }
-        [Serializable] sealed class CheckpointResponse { public LearningRecord record; }
         sealed class HttpFailure : IOException
         {
             internal readonly long Code;
@@ -135,11 +134,10 @@ namespace Upraise.Learning
         }
         async Task<LearningRecord> GetCheckpoint(int operation)
         {
-            var response = JsonUtility.FromJson<CheckpointResponse>(await Request("GET", "api/checkpoint", null, operation));
-            if (response == null) throw new InvalidDataException("Missing checkpoint response.");
-            if (response.record != null && (!LearningStore.Valid(response.record) || !BridgeProtocol.Owns(pairing, response.record)))
+            var record = BridgeProtocol.ParseCheckpointResponse(await Request("GET", "api/checkpoint", null, operation));
+            if (record != null && (!LearningStore.Valid(record) || !BridgeProtocol.Owns(pairing, record)))
                 throw new InvalidDataException("Server checkpoint does not belong to this session/content.");
-            return response.record;
+            return record;
         }
         void OnCheckpoint(LearningRecord record)
         {

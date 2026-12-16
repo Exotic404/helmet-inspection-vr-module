@@ -18,6 +18,9 @@ namespace Upraise.Learning.Editor
                 foreach (var address in new[] { "http://bridge.example", "https://user@bridge.example", "https://bridge.example/path", "https://bridge.example/?token=x", "https://bridge.example/#x" })
                     Reject(() => BridgeProtocol.Endpoint(address), "Unsafe bridge origin accepted.");
                 BridgeProtocol.ValidateCode("AB23CD45");
+                // a learner with no saved progress yet: the bridge answers {"record":null}
+                Require(BridgeProtocol.ParseCheckpointResponse("{\"record\":null}\n") == null &&
+                        BridgeProtocol.ParseCheckpointResponse("{ \"record\" : null }") == null, "A first-time learner's empty checkpoint was not read as empty.");
                 // expiry is read the same way whatever the headset's language and region
                 var savedCulture = System.Globalization.CultureInfo.CurrentCulture;
                 try
@@ -36,6 +39,9 @@ namespace Upraise.Learning.Editor
                     sessionToken = "memory-only-secret", expiresAtUtc = DateTimeOffset.UtcNow.AddMinutes(5).ToString("O") };
                 BridgeProtocol.ValidatePairing(pairing, "VR-A1");
                 Reject(() => BridgeProtocol.ValidatePairing(pairing, "VR-B1"), "Wrong paired module accepted.");
+                var stored = BridgeProtocol.ParseCheckpointResponse("{\"record\":" + JsonUtility.ToJson(Record(pairing, Guid.NewGuid().ToString("N"), 3)) + "}");
+                Require(stored != null && stored.revision == 3 && LearningStore.Valid(stored) && BridgeProtocol.Owns(pairing, stored),
+                    "A stored checkpoint was not read back.");
                 pairing.expiresAtUtc = DateTimeOffset.UtcNow.AddMinutes(-1).ToString("O");
                 Reject(() => BridgeProtocol.ValidatePairing(pairing, "VR-A1"), "Expired pairing accepted.");
                 pairing.expiresAtUtc = DateTimeOffset.UtcNow.AddMinutes(5).ToString("O");
