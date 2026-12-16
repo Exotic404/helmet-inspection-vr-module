@@ -298,7 +298,8 @@ namespace Upraise.Learning
         {
             var forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up).normalized;
             if (forward.sqrMagnitude < 0.01f) forward = Vector3.forward;
-            panel.SetPositionAndRotation(camera.transform.position + forward * distance, Quaternion.LookRotation(-forward, Vector3.up));
+            // A world-space canvas reads correctly when its forward axis points away from the viewer.
+            panel.SetPositionAndRotation(camera.transform.position + forward * distance, Quaternion.LookRotation(forward, Vector3.up));
         }
     }
 }
