@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74c4f6aafee2463193e1777b33e05b5f, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Upraise.Learning.QuestPairingScreen
-  bridgeOrigin:
+  bridgeOrigin: https://education.fablab.ba:8443
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
