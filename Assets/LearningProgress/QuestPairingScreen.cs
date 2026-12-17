@@ -17,8 +17,17 @@ namespace Upraise.Learning
     {
         [SerializeField, Tooltip("Deployment HTTPS origin only, with no path, query, credentials or secret. Leave empty until deployment.")]
         string bridgeOrigin = "";
-        public const string ModuleId = "VR-A1";
-        public const string LessonScene = "Assets/HelmetInspection/Scenes/HelmetDefectInspection.unity";
+        // Set per app in this scene: each module is its own Quest app and Moodle activity.
+        [SerializeField, Tooltip("This app's module ID (VR-A1 ... VR-B3). Must equal the lesson's own ModuleId.")]
+        string moduleId = "VR-A1";
+        [SerializeField, Tooltip("Assets/...unity path of the lesson, enabled in Build Settings right after this scene.")]
+        string lessonScene = "Assets/HelmetInspection/Scenes/HelmetDefectInspection.unity";
+        [SerializeField, Tooltip("Lesson name shown on the pairing panel.")]
+        string lessonTitle = "Helmet inspection";
+        public const string ScenePath = "Assets/LearningProgress/QuestPairing.unity";
+        public string ModuleId => moduleId;
+        public string LessonScene => lessonScene;
+        public string BridgeOrigin => bridgeOrigin;
         // Same 32 characters the bridge issues: no look-alikes (0/O, 1/I).
         const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         readonly List<Button> entryButtons = new List<Button>();
@@ -38,7 +47,7 @@ namespace Upraise.Learning
         {
             client = FindFirstObjectByType<BridgeLearningClient>();
             if (client == null) client = new GameObject("Bridge Learning Client").AddComponent<BridgeLearningClient>();
-            QuestPairingSessionMenu.Ensure(client);
+            QuestPairingSessionMenu.Ensure(client, moduleId);
             client.StatusChanged += ShowStatus;
             if (EventSystem.current == null)
                 new GameObject("Pairing Event System", typeof(EventSystem));
@@ -103,10 +112,10 @@ namespace Upraise.Learning
 
         void CreatePanel()
         {
-            panel = PairingUi.Panel("Headset pairing • VR-A1", transform, new Vector2(1420, 1080));
+            panel = PairingUi.Panel("Headset pairing • " + moduleId, transform, new Vector2(1420, 1080));
             panel.worldCamera = head.GetComponent<Camera>();
-            PairingUi.Label(panel.transform, "UPRAISE  /  VR-A1", new Vector2(0, 465), new Vector2(1300, 50), 28, PairingUi.Teal);
-            PairingUi.Label(panel.transform, "Helmet inspection", new Vector2(0, 402), new Vector2(1300, 72), 54, PairingUi.Ink);
+            PairingUi.Label(panel.transform, "UPRAISE  /  " + moduleId, new Vector2(0, 465), new Vector2(1300, 50), 28, PairingUi.Teal);
+            PairingUi.Label(panel.transform, lessonTitle, new Vector2(0, 402), new Vector2(1300, 72), 54, PairingUi.Ink);
             PairingUi.Label(panel.transform, "Pair your headset", new Vector2(0, 335), new Vector2(1300, 50), 32, PairingUi.Ink);
             for (int i = 0; i < slots.Length; i++)
             {

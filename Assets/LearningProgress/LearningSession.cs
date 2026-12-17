@@ -69,8 +69,16 @@ namespace Upraise.Learning
         {
             // All lesson Start methods must finish constructing meshes, UI and tools first.
             yield return null;
+            // Exactly one lesson may report progress. With two (e.g. another module's lesson copied into this
+            // scene) progress could be saved under the wrong module, so nothing is saved at all.
+            int lessons = 0;
             foreach (var item in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
-                if (item is ILearningCheckpoint candidate) { lesson = candidate; break; }
+                if (item is ILearningCheckpoint candidate) { lessons++; if (lesson == null) lesson = candidate; }
+            if (lessons > 1)
+            {
+                Debug.LogError($"{lessons} lessons report progress in scene '{gameObject.scene.name}'; exactly one is allowed. Progress is not saved.");
+                lesson = null;
+            }
             if (lesson == null) { Destroy(gameObject); yield break; }
             current = this;
             record = NewRecord();

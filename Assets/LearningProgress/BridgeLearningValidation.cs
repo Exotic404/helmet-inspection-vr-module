@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Upraise.Learning.Editor
 {
     // Unity batch mode: -executeMethod Upraise.Learning.Editor.BridgeLearningValidation.Run -quit
-    // Pure protocol/outbox checks; does not open, run, or modify an authored lesson scene.
+    // Run: pure protocol/outbox checks. RunQuestApp: also checks this project's pairing + lesson setup (opens scenes, saves nothing).
     public static class BridgeLearningValidation
     {
         public static void Run()
@@ -105,6 +105,40 @@ namespace Upraise.Learning.Editor
             }
             finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
         }
+        // Unity batch mode: -executeMethod Upraise.Learning.Editor.BridgeLearningValidation.RunQuestApp
+        // Protocol checks plus this project's Quest app setup; exits Unity with 0 on success, 1 on failure.
+        public static void RunQuestApp()
+        {
+            int exit = 0;
+            try { Run(); CheckQuestAppSetup(); }
+            catch (Exception error) { Debug.LogError("[Quest app] FAIL: " + error); exit = 1; }
+            if (Application.isBatchMode) UnityEditor.EditorApplication.Exit(exit);
+        }
+
+        // The app opens on the pairing scene, which pairs for exactly the module its one lesson reports.
+        public static void CheckQuestAppSetup()
+        {
+            var enabled = Array.FindAll(UnityEditor.EditorBuildSettings.scenes, scene => scene.enabled);
+            Require(enabled.Length == 2 && enabled[0].path == QuestPairingScreen.ScenePath,
+                "Build Settings must enable exactly two scenes: the pairing scene first, then the lesson.");
+            Require(UnityEditor.PlayerSettings.Android.forceInternetPermission, "Android internet permission is off: the headset could not reach the bridge.");
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(QuestPairingScreen.ScenePath);
+            var screens = UnityEngine.Object.FindObjectsByType<QuestPairingScreen>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Require(screens.Length == 1, "The pairing scene must contain exactly one pairing screen.");
+            var screen = screens[0];
+            BridgeProtocol.ValidateModule(screen.ModuleId);
+            BridgeProtocol.Endpoint(screen.BridgeOrigin);
+            Require(screen.LessonScene == enabled[1].path, "The pairing screen opens '" + screen.LessonScene + "' but the second build scene is '" + enabled[1].path + "'.");
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(screen.LessonScene);
+            var lessons = new System.Collections.Generic.List<ILearningCheckpoint>();
+            foreach (var behaviour in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                if (behaviour is ILearningCheckpoint lesson && behaviour.isActiveAndEnabled) lessons.Add(lesson);
+            Require(lessons.Count == 1, "The lesson scene must contain exactly one lesson that reports progress; found " + lessons.Count + ".");
+            Require(lessons[0].ModuleId == screen.ModuleId, "The pairing screen pairs as " + screen.ModuleId + " but the lesson reports " + lessons[0].ModuleId + ".");
+            Debug.Log("[Quest app] PASS " + screen.ModuleId + ": pairing scene first, then '" + screen.LessonScene +
+                      "'; one lesson reports progress as " + lessons[0].ModuleId + "; bridge " + screen.BridgeOrigin + "; internet permission on.");
+        }
+
         static LearningRecord Record(BridgePairing pairing, string attempt, long revision) => new LearningRecord {
             moduleId = pairing.moduleId, contentVersion = "test-v1", learnerId = pairing.learnerId, activityId = pairing.activityId,
             attemptId = attempt, revision = revision, savedAtUtc = DateTimeOffset.UtcNow.ToString("O"), checkpointJson = "{}",

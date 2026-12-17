@@ -19,19 +19,21 @@ namespace Upraise.Learning
         Button signOut, resume;
         bool wasDown, ending, returnFailed;
 
-        internal static void Ensure(BridgeLearningClient bridge)
+        string moduleId;
+        internal static void Ensure(BridgeLearningClient bridge, string module)
         {
             if (instance != null) return;
             var root = new GameObject("Bridge session controls (left Y)");
             instance = root.AddComponent<QuestPairingSessionMenu>();
             instance.client = bridge;
+            instance.moduleId = module;
             DontDestroyOnLoad(root);
             instance.BuildPanel();
         }
         void BuildPanel()
         {
             panel = PairingUi.Panel("Session controls", transform, new Vector2(1000, 500));
-            PairingUi.Label(panel.transform, "HEADSET SESSION  /  VR-A1", new Vector2(0, 180), new Vector2(940, 60), 32, PairingUi.Teal);
+            PairingUi.Label(panel.transform, "HEADSET SESSION  /  " + moduleId, new Vector2(0, 180), new Vector2(940, 60), 32, PairingUi.Teal);
             status = PairingUi.Label(panel.transform, "", new Vector2(0, 70), new Vector2(900, 140), 28, PairingUi.Ink);
             resume = PairingUi.Button(panel.transform, "Resume lesson", new Vector2(-235, -90), new Vector2(440, 95), Hide, false);
             signOut = PairingUi.Button(panel.transform, "Sign out & pair again", new Vector2(235, -90), new Vector2(440, 95), SignOut, true);

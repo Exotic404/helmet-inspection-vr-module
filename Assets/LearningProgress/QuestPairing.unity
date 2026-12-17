@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Upraise.Learning.QuestPairingScreen
   bridgeOrigin: https://education.fablab.ba:8443
+  moduleId: VR-A1
+  lessonScene: Assets/HelmetInspection/Scenes/HelmetDefectInspection.unity
+  lessonTitle: Helmet inspection
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
