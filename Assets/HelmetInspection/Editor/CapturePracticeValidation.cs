@@ -7,10 +7,35 @@ namespace HelmetInspection.Editor
     {
         const BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic;
         static void Require(bool ok,string message){if(!ok)throw new Exception("Capture practice: "+message);}
+        // The helmet collides as a box. Capture must measure on the visible shell: a ray through an empty
+        // corner of the box is not "on the helmet", and a ray at the middle meets the shell, not the box face.
+        static void CheckShell(Transform helmet)
+        {
+            Require(helmet!=null,"inspected helmet assigned");
+            var shell=HelmetShellRaycast.FindShell(helmet);
+            Require(shell!=null && shell.sharedMesh!=null && shell.sharedMesh.isReadable,"readable shell mesh found on the inspected helmet");
+            var box=helmet.GetComponentInChildren<BoxCollider>();
+            Require(box!=null,"inspected helmet keeps its box collider");
+            Physics.SyncTransforms();
+            var b=box.bounds;var origin=b.center-helmet.forward*(b.extents.magnitude+.30f);
+            var toCentre=(b.center-origin).normalized;
+            Require(box.Raycast(new Ray(origin,toCentre),out var boxHit,2f),"box collider in front of the helmet");
+            Require(HelmetShellRaycast.Raycast(shell,origin,toCentre,2f,out _,out _,out var shellDistance),"ray at the helmet centre meets the shell");
+            Require(shellDistance>=boxHit.distance-.001f,"shell lies inside its collision box");
+            // a corner of the (possibly rotated) collision box itself
+            var boxCentre=box.transform.TransformPoint(box.center);
+            var corner=box.transform.TransformPoint(box.center+Vector3.Scale(box.size*.5f,new Vector3(.96f,.96f,-.96f)));
+            var outward=(corner-boxCentre).normalized;var cornerOrigin=corner+outward*.30f;
+            Require(box.Raycast(new Ray(cornerOrigin,-outward),out _,.31f),"ray into the box corner hits the collision box");
+            Require(!HelmetShellRaycast.Raycast(shell,cornerOrigin,-outward,.30f,out _,out _,out _),"empty box corner is not counted as helmet surface");
+            Debug.Log($"[Capture practice] shell measured {shellDistance*100:0.0} cm vs box face {boxHit.distance*100:0.0} cm at the centre; empty corner ignored.");
+        }
+
         public static void Check(TrainingSessionController lesson)
         {
             var helmetField=typeof(TrainingSessionController).GetField("inspectedHelmet",Flags);
             var original=helmetField.GetValue(lesson);
+            CheckShell((Transform)original);
             var shell=GameObject.CreatePrimitive(PrimitiveType.Cube);shell.transform.position=new Vector3(30,2,30);shell.transform.localScale=new Vector3(.8f,.8f,.1f);
             var tip=new GameObject("Validation scanner tip");
             try

@@ -37,12 +37,19 @@ namespace HelmetInspection
         float m_NextScanTime;
         Rigidbody m_Body;
         TrainingSessionController captureSession;
+        // Helmets collide as a box; the beam stops on their real shell instead (see HelmetShellRaycast).
+        readonly Dictionary<Transform, MeshFilter> m_HelmetShells = new Dictionary<Transform, MeshFilter>();
+        Vector3 m_BeamSurfacePoint, m_BeamSurfaceNormal;
+        bool m_BeamOnSurface;
 
         public Transform HomeMount => homeMount;
         public float HoleBeamRange => holeBeamRange;
         public bool IgnoresHelmetCollisions => ignoreHelmetCollisions;
         /// <summary>True while a scan trigger squeeze is in progress (drives the laser sweep visual).</summary>
         public bool IsTriggerHeld => m_TriggerHeld;
+        /// <summary>Where the beam last met a surface (helmet shell or other collider), for the laser visual.</summary>
+        public bool TryGetBeamSurface(out Vector3 point, out Vector3 normal)
+        { point = m_BeamSurfacePoint; normal = m_BeamSurfaceNormal; return m_BeamOnSurface; }
 
         void Awake()
         {
@@ -53,6 +60,13 @@ namespace HelmetInspection
             m_EmitterBlock = new MaterialPropertyBlock();
             m_Grab.activated.AddListener(OnActivated);
             ConfigureHelmetCollisionExclusions();
+            foreach (var helmet in FindObjectsByType<HelmetOutOfBoundsRecovery>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var shell = HelmetShellRaycast.FindShell(helmet.transform);
+                if (shell == null) continue;
+                HelmetShellRaycast.Prepare(shell);
+                m_HelmetShells[helmet.transform] = shell;
+            }
             if (beam != null)
                 beam.positionCount = 2;
         }
@@ -253,6 +267,7 @@ namespace HelmetInspection
             if (beam == null || beamOrigin == null)
                 return;
             var end = beamOrigin.position + beamOrigin.forward * scanDistance;
+            m_BeamOnSurface = false;
             if (TryGetScanTarget(beamOrigin.position, beamOrigin.forward, out var aimed))
                 end = aimed.MeasuredCenter;
             else
@@ -261,14 +276,35 @@ namespace HelmetInspection
                     scanDistance, scanMask, QueryTriggerInteraction.Ignore);
                 var nearest = scanDistance;
                 for (var i = 0; i < count; ++i)
-                    if (!m_BeamHits[i].collider.transform.IsChildOf(transform) && m_BeamHits[i].distance < nearest)
+                {
+                    var hit = m_BeamHits[i];
+                    if (hit.collider.transform.IsChildOf(transform)) continue;
+                    var point = hit.point; var normal = hit.normal; var distance = hit.distance;
+                    // a helmet's box collider: measure on its visible shell, or pass beside it
+                    var shell = ShellOf(hit.collider);
+                    if (shell != null && !HelmetShellRaycast.Raycast(shell, beamOrigin.position, beamOrigin.forward,
+                            scanDistance, out point, out normal, out distance))
+                        continue;
+                    if (distance < nearest)
                     {
-                        nearest = m_BeamHits[i].distance;
-                        end = m_BeamHits[i].point;
+                        nearest = distance;
+                        end = point;
+                        m_BeamSurfacePoint = point; m_BeamSurfaceNormal = normal; m_BeamOnSurface = true;
                     }
+                }
             }
             beam.SetPosition(0, beamOrigin.position);
             beam.SetPosition(1, end);
+        }
+
+        MeshFilter ShellOf(Collider collider)
+        {
+            if (m_HelmetShells.Count == 0) return null;
+            var body = collider.attachedRigidbody;
+            var t = body != null ? body.transform : collider.transform;
+            for (; t != null; t = t.parent)
+                if (m_HelmetShells.TryGetValue(t, out var shell)) return shell;
+            return null;
         }
 
         public void Scan()

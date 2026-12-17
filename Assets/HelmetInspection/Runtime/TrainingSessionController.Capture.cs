@@ -14,16 +14,41 @@ namespace HelmetInspection
             public int losses;
             public float scanningSeconds, inBandSeconds;
         }
+
+        // Taught band is 25-35 cm; a few centimetres either side still count so hand wobble does not
+        // throw the learner out. Recovery accepts a little more, as a real scanner re-locks on known areas.
+        const float BandNear = .22f, BandFar = .38f, RecoverNear = .19f, RecoverFar = .42f;
+        const float LostFar = .45f;                       // beyond this (or off the shell) tracking is lost
+        const float MaxSweepSpeed = .5f;                  // m/s of the aim point on the shell
+        const float SampleSpacing = .015f, SampleReach = .08f, RecoverReach = .06f, StartReach = .05f;
+        const float LoseSeconds = .6f, RecoverSeconds = .7f, CloseLoopSeconds = 1f;
+
+        public enum CaptureAim { None, OutOfBand, Good }
+
         CapturePractice capture = new CapturePractice();
         Collider[] captureSurfaces;
+        MeshFilter captureShell;
         float captureDwell, captureSampleClock;
         Vector3 previousCapturePoint;
         bool previousCaptureValid;
+
         public bool CapturePracticeActive => m_Started && !m_Complete && capture.stage > 0;
+        public int CaptureStage => capture.stage;
+        public Transform CaptureHelmet => inspectedHelmet;
+        public IReadOnlyList<Vector3> CaptureSamplesLocal => capture.samples;
+        /// <summary>Last aim on the shell (world), for the guide visual.</summary>
+        public CaptureAim CaptureAimState { get; private set; }
+        public Vector3 CaptureAimPoint { get; private set; }
+        public Vector3 CaptureAimNormal { get; private set; }
+        /// <summary>0..1 progress of the current hold (lose / recover / close loop).</summary>
+        public float CaptureHoldProgress { get; private set; }
+
         void BeginCapturePractice()
         {
             capture.stage = 1;
             captureSurfaces = inspectedHelmet.GetComponentsInChildren<Collider>();
+            captureShell = HelmetShellRaycast.FindShell(inspectedHelmet);
+            CaptureGuideVisual.Ensure(this);
             ShowCaptureInstruction();
             LearningSession.CheckpointNow(this);
         }
@@ -38,57 +63,128 @@ namespace HelmetInspection
             if (objectiveText != null) objectiveText.text = "CAPTURE PRACTICE / " + new[]{"", "STEADY SWEEP", "LOSE TRACKING", "RECOVER TRACKING", "CLOSE LOOP", "COMPLETE"}[capture.stage];
             if (narration != null) narration.PlayPractice("capture_" + capture.stage, text[capture.stage]);
             else if (detailText != null) detailText.text = text[capture.stage];
+            if (capture.stage > 0) CaptureGuideVisual.Ensure(this);
         }
-        // Read existing colliders only. No collider, grab, locomotion or rigidbody changes.
+
+        // Where the scanner tip points on the helmet's real shell. Falls back to the helmet's colliders
+        // only when the shell mesh cannot be read. No collider, grab, locomotion or rigidbody changes.
+        bool AimAtShell(Transform tip, out Vector3 point, out Vector3 normal, out float distance)
+        {
+            if (captureShell == null) captureShell = HelmetShellRaycast.FindShell(inspectedHelmet);
+            if (captureShell != null)
+                return HelmetShellRaycast.Raycast(captureShell, tip.position, tip.forward, 1f, out point, out normal, out distance);
+            if (captureSurfaces == null) captureSurfaces = inspectedHelmet.GetComponentsInChildren<Collider>();
+            var ray = new Ray(tip.position, tip.forward);
+            point = normal = default; distance = float.PositiveInfinity;
+            foreach (var surface in captureSurfaces)
+                if (surface != null && surface.enabled && !surface.isTrigger && surface.Raycast(ray, out var hit, 1f) && hit.distance < distance)
+                { point = hit.point; normal = hit.normal; distance = hit.distance; }
+            return !float.IsInfinity(distance);
+        }
+
+        // A hold builds up while its condition is met and drains twice as fast when it is not, so a
+        // single shaky frame no longer throws the learner back to zero.
+        void Hold(bool condition, float delta) =>
+            captureDwell = Mathf.Max(0f, captureDwell + (condition ? delta : -2f * delta));
+
         public void SampleCapture(Transform tip, bool pressed, float delta)
         {
             if (!CapturePracticeActive || tip == null) return;
-            if (!pressed) { captureDwell = 0; previousCaptureValid = false; return; }
             delta = Mathf.Clamp(delta, 0, .05f);
-            if (captureSurfaces == null) captureSurfaces = inspectedHelmet.GetComponentsInChildren<Collider>();
-            var ray = new Ray(tip.position, tip.forward); RaycastHit closest = default;
-            float distance = float.PositiveInfinity;
-            foreach (var surface in captureSurfaces)
-                if (surface != null && surface.enabled && !surface.isTrigger && surface.Raycast(ray, out var hit, 1f) && hit.distance < distance)
-                { closest = hit; distance = hit.distance; }
-            bool visible = !float.IsInfinity(distance), inBand = visible && distance >= .25f && distance <= .35f;
-            var point = visible ? inspectedHelmet.InverseTransformPoint(closest.point) : Vector3.zero;
+            bool visible = AimAtShell(tip, out var worldPoint, out var worldNormal, out float distance);
+            bool inBand = visible && distance >= BandNear && distance <= BandFar;
+            bool recoverBand = visible && distance >= RecoverNear && distance <= RecoverFar;
+            bool lost = !visible || distance > LostFar;
+            CaptureAimState = !visible ? CaptureAim.None : (capture.stage >= 3 ? recoverBand : inBand) ? CaptureAim.Good : CaptureAim.OutOfBand;
+            CaptureAimPoint = worldPoint; CaptureAimNormal = worldNormal;
+
+            // Aiming away needs no trigger: losing tracking is about where the scanner points.
+            if (capture.stage == 2)
+            {
+                Hold(lost, delta);
+                CaptureHoldProgress = Mathf.Clamp01(captureDwell / LoseSeconds);
+                if (captureDwell >= LoseSeconds) { capture.losses++; AdvanceCapture(3); }
+                UpdateCaptureText(visible, distance, worldPoint, float.PositiveInfinity);
+                previousCaptureValid = false;
+                return;
+            }
+            if (!pressed)
+            {
+                Hold(false, delta); previousCaptureValid = false;
+                CaptureHoldProgress = capture.stage >= 3 ? Mathf.Clamp01(captureDwell / (capture.stage == 3 ? RecoverSeconds : CloseLoopSeconds)) : 0f;
+                UpdateCaptureText(visible, distance, worldPoint, float.PositiveInfinity, triggerUp: true);
+                return;
+            }
+
+            var point = visible ? inspectedHelmet.InverseTransformPoint(worldPoint) : Vector3.zero;
             // World-scale distances expressed in the helmet's local coordinates also survive repositioning.
             float scale = Mathf.Max(.0001f, Mathf.Abs(inspectedHelmet.lossyScale.x));
-            bool steady = !previousCaptureValid || Vector3.Distance(point, previousCapturePoint) * scale <= .35f * delta + .003f;
+            bool steady = !previousCaptureValid || Vector3.Distance(point, previousCapturePoint) * scale <= MaxSweepSpeed * delta + .004f;
             previousCaptureValid = visible; previousCapturePoint = point;
             float nearest = float.PositiveInfinity;
-            foreach (var sample in capture.samples) nearest = Mathf.Min(nearest, Vector3.Distance(sample, point) * scale);
+            if (visible) foreach (var sample in capture.samples) nearest = Mathf.Min(nearest, Vector3.Distance(sample, point) * scale);
+
             if (capture.stage == 1)
             {
                 capture.scanningSeconds += delta;
                 if (inBand) capture.inBandSeconds += delta;
                 captureSampleClock += delta;
-                if (inBand && steady && captureSampleClock >= .12f && (capture.samples.Count == 0 || (nearest >= .015f && nearest <= .06f)))
+                if (inBand && steady && captureSampleClock >= .12f && (capture.samples.Count == 0 || (nearest >= SampleSpacing && nearest <= SampleReach)))
                 { capture.samples.Add(point); captureSampleClock = 0; }
+                CaptureHoldProgress = 0f;
                 if (capture.samples.Count >= 12) AdvanceCapture(2);
             }
-            else if (capture.stage == 2)
-            { captureDwell = !visible ? captureDwell + delta : 0; if (captureDwell >= 1) { capture.losses++; AdvanceCapture(3); } }
             else if (capture.stage == 3)
-            { captureDwell = inBand && steady && nearest <= .04f ? captureDwell + delta : 0; if (captureDwell >= 1) AdvanceCapture(4); }
+            {
+                Hold(recoverBand && steady && nearest <= RecoverReach, delta);
+                CaptureHoldProgress = Mathf.Clamp01(captureDwell / RecoverSeconds);
+                if (captureDwell >= RecoverSeconds) AdvanceCapture(4);
+            }
             else if (capture.stage == 4)
             {
-                bool atStart = capture.samples.Count > 0 && Vector3.Distance(point, capture.samples[0]) * scale <= .04f;
-                captureDwell = inBand && steady && atStart ? captureDwell + delta : 0;
-                if (captureDwell >= 1)
+                bool atStart = visible && capture.samples.Count > 0 && Vector3.Distance(point, capture.samples[0]) * scale <= StartReach;
+                Hold(recoverBand && steady && atStart, delta);
+                CaptureHoldProgress = Mathf.Clamp01(captureDwell / CloseLoopSeconds);
+                if (captureDwell >= CloseLoopSeconds)
                 { AdvanceCapture(5); m_Complete = true; if (completionPanel != null) completionPanel.SetActive(true); LearningSession.CheckpointNow(this); }
             }
-            if(progressText!=null)
+            UpdateCaptureText(visible, distance, worldPoint, nearest, steady: steady);
+        }
+
+        void UpdateCaptureText(bool visible, float distance, Vector3 worldPoint, float nearest, bool steady = true, bool triggerUp = false)
+        {
+            if (progressText == null) return;
+            string distanceText = visible ? $"{distance * 100:0} cm" : "NO SURFACE";
+            float scale = Mathf.Max(.0001f, Mathf.Abs(inspectedHelmet.lossyScale.x));
+            string hold = $" / HOLD {Mathf.RoundToInt(CaptureHoldProgress * 100)}%";
+            string Band(float near, float far) => !visible ? "AIM AT THE HELMET" :
+                distance < near ? "MOVE BACK / " + distanceText : distance > far ? "MOVE CLOSER / " + distanceText : null;
+            switch (capture.stage)
             {
-                string distanceText=visible?$"{distance*100:0} cm":"NO SURFACE";
-                progressText.text=capture.stage==5?"CAPTURE COMPLETE":capture.stage==2?"AIM AWAY / HOLD TRIGGER":capture.stage==3?"RECOVER / "+distanceText:
-                    capture.stage==4?(visible?$"START AREA {Vector3.Distance(point,capture.samples[0])*scale*100:0} cm AWAY":"AIM AT RECORDED SURFACE"):
-                    !inBand?(visible?(distance<.25f?"MOVE BACK / ":"MOVE CLOSER / ")+distanceText:distanceText):
-                    !steady?"SLOWER / "+distanceText:nearest>.06f?"RETURN TO CAPTURED AREA":$"SWEEP {capture.samples.Count}/12 / {distanceText}";
+                case 5: progressText.text = "CAPTURE COMPLETE"; break;
+                case 2:
+                    progressText.text = !visible || distance > LostFar ? "TRACKING LOST" + hold : "AIM AWAY FROM THE HELMET / " + distanceText;
+                    break;
+                case 3:
+                    progressText.text = triggerUp ? "HOLD THE TRIGGER / AIM AT A GREEN DOT" :
+                        Band(RecoverNear, RecoverFar) ?? (nearest > RecoverReach ? "AIM AT A GREEN DOT / " + distanceText :
+                        !steady ? "HOLD STILL / " + distanceText : "RECOVERING" + hold);
+                    break;
+                case 4:
+                    var start = capture.samples.Count > 0 ? inspectedHelmet.TransformPoint(capture.samples[0]) : worldPoint;
+                    progressText.text = triggerUp ? "HOLD THE TRIGGER / AIM AT THE START DOT" :
+                        Band(RecoverNear, RecoverFar) ?? (Vector3.Distance(worldPoint, start) > StartReach ?
+                        $"START DOT {Vector3.Distance(worldPoint, start) * 100:0} cm AWAY" : !steady ? "HOLD STILL" : "CLOSING LOOP" + hold);
+                    break;
+                default:
+                    progressText.text = triggerUp ? $"HOLD THE TRIGGER TO SWEEP / {capture.samples.Count}/12" :
+                        Band(BandNear, BandFar) ?? (!steady ? "SLOWER / " + distanceText :
+                        capture.samples.Count > 0 && nearest > SampleReach ? "CONTINUE FROM THE GREEN DOTS" : $"SWEEP {capture.samples.Count}/12 / {distanceText}");
+                    break;
             }
         }
+
         void AdvanceCapture(int stage)
-        { capture.stage = stage; captureDwell = 0; previousCaptureValid = false; ShowCaptureInstruction(); LearningSession.CheckpointNow(this); }
+        { capture.stage = stage; captureDwell = 0; CaptureHoldProgress = 0; previousCaptureValid = false; ShowCaptureInstruction(); LearningSession.CheckpointNow(this); }
     }
 }

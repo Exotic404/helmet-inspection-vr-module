@@ -91,7 +91,14 @@ namespace HelmetInspection
             // finding; sample its normal so the projected cross lies on the shell.
             var normal = -dir;
             var onSurface = locked;
-            var count = Physics.RaycastNonAlloc(start, dir, m_Hits, distance + surfaceSnap, ~0, QueryTriggerInteraction.Ignore);
+            // The scanner already measured the surface (a helmet's real shell rather than its box collider).
+            if (!locked && scanner != null && scanner.TryGetBeamSurface(out var surfacePoint, out var surfaceNormal) &&
+                Vector3.Distance(surfacePoint, end) < 0.002f)
+            {
+                normal = surfaceNormal;
+                onSurface = true;
+            }
+            var count = onSurface && !locked ? 0 : Physics.RaycastNonAlloc(start, dir, m_Hits, distance + surfaceSnap, ~0, QueryTriggerInteraction.Ignore);
             var best = float.PositiveInfinity;
             for (var i = 0; i < count; ++i)
             {
